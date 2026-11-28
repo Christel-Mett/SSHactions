@@ -1,0 +1,25 @@
+<p>SSH actions führt per Fingertipp Befehle auf deinen eigenen Servern und Geräten aus. Du richtest einen Befehl einmal als action ein. Ein Tipp darauf verbindet sich per SSH, führt den Befehl aus und zeigt, ob er erfolgreich war.</p>
+<p>Die App ist ein Fernauslöser, kein Terminal. Sie zeigt „OK“ oder einen Fehler mit Exit-Code und der letzten Zeile der Fehlerausgabe. Die normale Ausgabe des Befehls wird nicht angezeigt.</p>
+<p><b>Funktionen</b></p>
+<ul>
+<li>Hosts mit Anmeldung per Passwort oder Schlüssel</li>
+<li>Ed25519-Schlüssel in der App erzeugen oder eine Schlüsseldatei importieren (OpenSSH, PEM, PKCS#8, PuTTY; Ed25519, ECDSA, RSA) und den öffentlichen Schlüssel aus der App heraus auf den Host übertragen</li>
+<li>Host-Key-Prüfung: Der Fingerabdruck muss beim ersten Verbinden bestätigt werden; ein geänderter Host-Key bricht die Verbindung ab</li>
+<li>Gruppen: Eine action liegt in keiner, einer oder mehreren Gruppen; Gruppen klappen auf der Startseite auf und zu</li>
+<li>Reihenfolge von Gruppen, actions und Hosts per Ziehen ändern</li>
+<li>Lang laufende Befehle ohne Zeitgrenze; der Befehl läuft auf dem Host weiter, wenn die Verbindung abreißt</li>
+<li>Laufende action abbrechen</li>
+<li>Optionale Sperre pro action: Ausführen nur nach Entsperren mit Fingerabdruck oder PIN; Hosts und actions bearbeiten erfordert immer Entsperren</li>
+<li>Kurze Einblendung, wenn eine action fertig ist, während die App im Hintergrund ist</li>
+<li>Sicherung: Export und Import aller Daten, wahlweise mit Passwort verschlüsselt</li>
+<li>Farbprofile; Englisch und Deutsch</li>
+</ul>
+<p><b>Datenschutz</b></p>
+<ul>
+<li>Kein Tracking, keine Werbung, keine Analyse, kein Konto</li>
+<li>Die App verbindet sich nur mit den Hosts, die du einträgst</li>
+<li>Passwörter, private Schlüssel und Befehle werden verschlüsselt auf dem Gerät gespeichert (AES-256-GCM mit einem Schlüssel im Android Keystore)</li>
+<li>App-Daten sind von der Android-Cloud-Sicherung ausgenommen</li>
+<li>Auf Seiten mit Zugangsdaten sind Screenshots gesperrt</li>
+</ul>
+<p>Benötigt Android 10 oder neuer. SSH actions ist freie Software unter der Lizenz GPL-3.0-or-later.</p>

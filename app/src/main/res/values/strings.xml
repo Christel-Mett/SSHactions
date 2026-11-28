@@ -1,0 +1,345 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SSH actions – englische Texte (später res/values/strings.xml, Standardsprache).
+    Gleiche IDs, Reihenfolge und Kommentare wie strings-de.xml. app_name nur hier (translatable="false").
+    Seitenüberschriften im Kopf (actions_title, hosts_title, settings_title, help_title, backup_title, about_title,
+    licenses_title, die Formulartitel *_form_title_* und die Pfeil-Texte actions_arrow_hosts/hosts_arrow_actions)
+    sind bewusst komplett kleingeschrieben, auch Substantive.
+    Menü, Knöpfe, Dialogtitel, Karten- und Abschnittsüberschriften bleiben normal geschrieben.
+    Regeln: "action" immer klein. Absätze mit \n\n. Text in `Backticks` erscheint in Festbreitenschrift und wird
+    nicht übersetzt. Deutsche Anführungszeichen „…“ brauchen kein Schützen.
+    Zusammengelegt aus alten IDs: backup_password_show → common_show, backup_password_hide → common_hide, backup_import_cancel → common_cancel, host_key_cancel → common_cancel, hostkey_dialog_cancel → common_cancel, backup_import_password → backup_password, host_key_ok → common_ok, action_cancel_yes → common_yes, action_cancel_no → common_no, backup_import_counts → counts_summary (+ hosts_count/groups_count/actions_count).
+-->
+<resources>
+
+    <!-- ===== Allgemein: gemeinsame Knöpfe, Felder und Zählwörter ===== -->
+    <string name="app_name" translatable="false">SSH actions</string>
+    <string name="common_save">Save</string>
+    <string name="common_cancel">Cancel</string>
+    <string name="common_delete">Delete</string>
+    <string name="common_ok">OK</string>
+    <string name="common_yes">Yes</string>
+    <string name="common_no">No</string>
+    <string name="common_show">Show</string>
+    <string name="common_hide">Hide</string>
+    <string name="form_label">Name</string>
+    <string name="delete_confirm_text">“%1$s” will be deleted permanently.</string>
+    <string name="version">Version %1$s</string>
+    <!-- Zählwörter: Einzahl/Mehrzahl. Werden auch zu Aufzählungen zusammengesetzt (counts_summary). -->
+    <plurals name="actions_count">
+        <item quantity="one">%d action</item>
+        <item quantity="other">%d actions</item>
+    </plurals>
+    <plurals name="hosts_count">
+        <item quantity="one">%d host</item>
+        <item quantity="other">%d hosts</item>
+    </plurals>
+    <plurals name="groups_count">
+        <item quantity="one">%d group</item>
+        <item quantity="other">%d groups</item>
+    </plurals>
+    <string name="counts_summary">%1$s, %2$s, %3$s</string>
+
+    <!-- ===== Bedienungshilfen (nur zum Vorlesen, z. B. TalkBack) ===== -->
+    <string name="cd_back">Back</string>
+    <string name="cd_menu">Menu</string>
+    <string name="cd_form_cancel">Cancel without saving</string>
+    <string name="cd_form_save">Save</string>
+    <string name="cd_expand">Expand</string>
+    <string name="cd_collapse">Collapse</string>
+    <string name="cd_add_group">Add new group</string>
+    <string name="cd_add_action">Add new action</string>
+    <string name="cd_add_host">Add new host</string>
+    <string name="cd_run">Run</string>
+    <string name="cd_edit">Edit</string>
+    <string name="cd_open_link">Open in browser</string>
+    <string name="cd_write_email">Write email</string>
+    <string name="action_cancel_description">Stop action</string>
+
+    <!-- ===== Startseite und Menü ===== -->
+    <string name="actions_title">actions</string>
+    <string name="actions_arrow_hosts">hosts</string>
+    <string name="menu_settings">Settings</string>
+    <string name="menu_backup">Export/Import</string>
+    <string name="menu_help">Help</string>
+    <string name="menu_about">About SSH actions</string>
+    <string name="add_group">Group</string>
+    <string name="add_action">action</string>
+    <string name="actions_empty">No actions yet</string>
+    <string name="group_empty">empty</string>
+
+    <!-- ===== action-Karte und Ausführung ===== -->
+    <string name="status_ok">OK</string>
+    <string name="status_failed">Error: %1$s</string>
+    <string name="status_no_host">No host</string>
+    <string name="status_locked">Locked</string>
+    <string name="action_running">Running … %1$s</string>
+    <string name="ssh_long_running">Running longer than %1$d minutes.</string>
+    <string name="action_cancelled">Stopped</string>
+    <string name="action_cancel_unsupported">The host doesn’t support stopping – the command may still be running.</string>
+    <string name="action_cancel_question">Stop action?</string>
+    <!-- Toasts (nur wenn die App nicht sichtbar ist); %1$s = Name der action -->
+    <string name="toast_already_running">Already running: %1$s</string>
+    <string name="toast_running">Running: %1$s</string>
+    <string name="toast_ok">OK: %1$s</string>
+    <string name="toast_failed">Error: %1$s – %2$s</string>
+    <string name="ssh_long_running_toast">%1$s: running longer than %2$d minutes.</string>
+
+    <!-- ===== Entsperren ===== -->
+    <string name="unlock_title">Unlock SSH actions</string>
+    <string name="unlock_no_screen_lock">Please set up a screen lock on your phone first.</string>
+    <string name="unlock_reason_run">To run “%1$s”</string>
+    <string name="unlock_reason_new_action">To create a new action</string>
+    <string name="unlock_reason_edit_action">To view or edit the action</string>
+    <string name="unlock_reason_edit_host">To view or edit the host</string>
+    <string name="unlock_reason_delete_group">To delete the group along with its actions</string>
+    <string name="backup_unlock_reason">To open Export/Import</string>
+
+    <!-- ===== Hosts: Liste ===== -->
+    <string name="hosts_title">hosts</string>
+    <string name="hosts_arrow_actions">actions</string>
+    <string name="add_host">Host</string>
+    <string name="hosts_empty">No hosts yet</string>
+
+    <!-- ===== Hosts: Formular ===== -->
+    <string name="host_form_title_new">new host</string>
+    <string name="host_form_title_edit">edit host</string>
+    <string name="host_form_address">Hostname/IP</string>
+    <string name="host_form_port">Port</string>
+    <string name="host_form_username">Username</string>
+    <string name="host_auth_title">Authentication method</string>
+    <string name="host_auth_password">Password</string>
+    <string name="host_auth_key">Key</string>
+    <string name="host_form_password">Password</string>
+    <string name="host_password_for_transfer">Password (only for adding the key)</string>
+    <string name="host_form_host_key">Host key: %1$s</string>
+    <string name="host_form_host_key_none">none saved yet</string>
+    <string name="host_key_unreadable">unreadable</string>
+    <string name="host_key_forget">Forget saved host key</string>
+    <string name="hostkey_forget_title">Forget host key?</string>
+    <string name="hostkey_forget_text">The next time you connect, the app shows the key the server sends and asks you to confirm it. Only do this if your server’s key has really changed.</string>
+    <string name="host_key_forget_confirm">Forget</string>
+    <string name="host_delete">Delete host</string>
+    <string name="host_delete_title">Delete host?</string>
+    <string name="host_delete_question">“%1$s” is used by %2$s. What should happen to them?</string>
+    <string name="host_delete_keep">Keep (can’t run without a host)</string>
+    <string name="host_delete_with_actions">Delete them too</string>
+
+    <!-- ===== Hosts: Anmeldung mit SSH-Schlüssel ===== -->
+    <string name="host_key_none">No key yet. Generate a new one or import a key file.</string>
+    <string name="host_key_public">Public key:</string>
+    <string name="host_key_generate">Generate new key</string>
+    <string name="host_key_generating">Generating key …</string>
+    <string name="host_key_generate_failed">The key could not be generated.</string>
+    <string name="host_key_share">Share</string>
+    <string name="host_key_share_title">Share public key</string>
+    <string name="host_key_replace_title">Generate a new key?</string>
+    <string name="host_key_replace_text">The current key will be lost when you save. The new public key then has to be added on the host.</string>
+    <string name="host_key_replace_yes">Generate</string>
+    <string name="host_key_import">Import key file</string>
+    <string name="host_key_importing">Reading key file …</string>
+    <string name="host_key_import_unreadable">The file can’t be opened.</string>
+    <string name="host_key_import_invalid">The file doesn’t contain a readable private key. Supported: Ed25519, ECDSA and RSA in OpenSSH, PEM or PuTTY formats.</string>
+    <string name="host_key_replace_import_title">Replace key?</string>
+    <string name="host_key_replace_import_yes">Replace</string>
+    <string name="host_key_passphrase_title">Enter passphrase</string>
+    <string name="host_key_passphrase_text">This key file is protected by a passphrase. You only need it once: after that, the app stores the key encrypted on your phone.</string>
+    <string name="host_key_passphrase">Passphrase</string>
+    <string name="host_key_passphrase_wrong">Wrong passphrase</string>
+    <string name="host_key_passphrase_ok">Apply</string>
+    <string name="host_key_import_done_title">Key imported</string>
+    <string name="host_key_import_done_text">Delete the key file from your Downloads folder now – it’s stored there unencrypted.</string>
+    <string name="host_key_import_done_text_protected">Delete the key file from your Downloads folder now. It’s protected by the passphrase, but it shouldn’t stay on your phone.</string>
+    <string name="host_key_transfer">Add key to host</string>
+    <string name="host_key_transfer_needs_password">To add the key, enter the password above.</string>
+    <string name="host_key_transferring">Saving host, adding key …</string>
+    <string name="host_key_transfer_failed">Adding the key failed: %1$s</string>
+    <string name="host_key_transfer_write_failed">~/.ssh/authorized_keys can’t be created or written.</string>
+    <string name="host_key_transfer_no_unix">The host needs a Linux or Unix shell (Windows is not supported).</string>
+    <string name="host_key_transfer_login_failed">The public key was added, but authentication with it doesn’t work yet: %1$s</string>
+    <string name="host_key_transfer_ok_title">Key works</string>
+    <string name="host_key_transfer_ok_text">Authentication with the key works. Delete the saved password now?</string>
+    <string name="host_key_transfer_delete_password">Delete password</string>
+    <string name="host_key_transfer_keep_password">Keep</string>
+    <string name="host_key_transfer_done">Key added. Authentication with the key works.</string>
+    <string name="host_key_transfer_done_password_deleted">Key added. Authentication with the key works, and the password has been deleted.</string>
+    <string name="host_key_to_password_title">Switch to password authentication?</string>
+    <string name="host_key_to_password_text">The saved key will be lost when you save.</string>
+    <string name="host_key_to_password_yes">Switch</string>
+
+    <!-- ===== Host-Key beim ersten Verbinden ===== -->
+    <string name="hostkey_dialog_title">Trust host?</string>
+    <string name="hostkey_dialog_intro">First connection to this host. Compare the fingerprint with your server’s. The app only authenticates once you trust the host.</string>
+    <string name="hostkey_dialog_host">Host: %1$s</string>
+    <string name="hostkey_dialog_address">Address: %1$s</string>
+    <string name="hostkey_dialog_fingerprint">Fingerprint:</string>
+    <string name="hostkey_dialog_trust">Trust</string>
+
+    <!-- ===== actions: Formular ===== -->
+    <string name="action_form_title_new">new action</string>
+    <string name="action_form_title_edit">edit action</string>
+    <string name="action_form_host">Host</string>
+    <string name="action_form_command">Command</string>
+    <string name="action_long_running">Runtime &gt;3 min. No time limit.</string>
+    <string name="action_connect_timeout">Connection timeout</string>
+    <string name="action_connect_timeout_hint">5 to 120 seconds (connection and authentication)</string>
+    <string name="action_form_locked">Run only after unlocking</string>
+    <string name="action_form_groups">Groups (without a checkmark, the action appears directly on the start page)</string>
+    <string name="action_delete">Delete action</string>
+    <string name="action_delete_title">Delete action?</string>
+
+    <!-- ===== Gruppen: Formular ===== -->
+    <string name="group_form_title_new">new group</string>
+    <string name="group_form_title_edit">edit group</string>
+    <string name="group_delete">Delete group</string>
+    <string name="group_delete_title">Delete group?</string>
+    <string name="group_delete_question">“%1$s” contains %2$s. What should happen to them?</string>
+    <string name="group_delete_keep">Keep (if they’re in no other group, they move to the start page)</string>
+    <string name="group_delete_with_actions">Delete them too (unlock required)</string>
+    <string name="group_delete_hint">actions that are also in other groups are kept.</string>
+
+    <!-- ===== Einstellungen ===== -->
+    <string name="settings_title">settings</string>
+    <string name="settings_language">Language</string>
+    <string name="language_system">System language</string>
+    <!-- Sprachnamen in ihrer eigenen Sprache, in jeder Übersetzung gleich -->
+    <string name="language_de" translatable="false">Deutsch</string>
+    <string name="language_en" translatable="false">English</string>
+    <string name="settings_color_profile">Color profile</string>
+    <string name="color_profile_brown">Brown</string>
+    <string name="color_profile_green">Green</string>
+    <string name="color_profile_blue">Blue</string>
+    <string name="color_profile_gray">Gray</string>
+
+    <!-- ===== Erster Start: Hinweis zu Benachrichtigungen ===== -->
+    <string name="notification_hint_title">Background notifications</string>
+    <string name="notification_hint_text">SSH actions shows a short message when an action has finished while the app isn’t open.\n\nFor this, Android needs permission to show notifications. The app doesn’t send any other notifications.</string>
+    <string name="notification_hint_continue">Continue</string>
+
+    <!-- ===== Export/Import ===== -->
+    <string name="backup_title">export/import</string>
+    <string name="backup_export_title">Export</string>
+    <string name="backup_export_intro">Saves all hosts, groups, actions and settings to a file.</string>
+    <string name="backup_export_button">Export …</string>
+    <string name="backup_mode_encrypted">Encrypted, with passwords and keys (recommended)</string>
+    <string name="backup_mode_plain">Unencrypted, without passwords and private keys</string>
+    <string name="backup_password">Export password</string>
+    <string name="backup_password_repeat">Repeat export password</string>
+    <string name="backup_password_hint">Remember this password well. Without it, the backup can’t be opened.</string>
+    <string name="backup_password_too_short">At least 8 characters</string>
+    <string name="backup_password_mismatch">The two passwords don’t match</string>
+    <string name="backup_export_encrypting">Encrypting backup, please wait …</string>
+    <string name="backup_plain_hint">Addresses, usernames and commands are readable in the file.</string>
+    <string name="backup_export_running">Creating backup …</string>
+    <string name="backup_export_done">Saved: %1$s.</string>
+    <string name="backup_export_failed">Saving failed.</string>
+    <string name="backup_import_title">Import</string>
+    <string name="backup_import_intro">Restores a backup.</string>
+    <string name="backup_import_button">Choose backup …</string>
+    <string name="backup_import_reading">Reading file …</string>
+    <string name="backup_import_unreadable">The file can’t be opened. Nothing was changed.</string>
+    <string name="backup_import_invalid">This file is not a valid SSH actions backup. Nothing was changed.</string>
+    <string name="backup_import_too_new">This backup comes from a newer version of SSH actions and can’t be read here. Nothing was changed.</string>
+    <string name="backup_import_file">File: %1$s</string>
+    <string name="backup_import_password_needed">This backup is encrypted. Enter the export password.</string>
+    <string name="backup_import_open">Open</string>
+    <string name="backup_import_decrypting">Decrypting, please wait …</string>
+    <string name="backup_import_wrong_password">Wrong password or damaged file. Nothing was changed.</string>
+    <string name="backup_import_summary_title">Backup contents</string>
+    <string name="backup_import_created">Created on %1$s</string>
+    <string name="backup_import_with_passwords">Passwords and private keys are included.</string>
+    <string name="backup_import_without_passwords">Passwords and private keys are not included.</string>
+    <string name="backup_import_mode_question">What should happen to the existing data?</string>
+    <string name="backup_import_mode_add">Keep existing and add</string>
+    <string name="backup_import_mode_add_hint">Everything already there stays. New entries from the backup are added; nothing is duplicated. Order and settings are taken from the backup; anything that’s only in the app comes after.</string>
+    <string name="backup_import_mode_replace">Delete existing and replace</string>
+    <string name="backup_import_mode_replace_hint">Afterwards, only the contents of the backup are in the app, including the settings.</string>
+    <string name="backup_import_run">Import</string>
+    <string name="backup_import_confirm_title">Delete all existing data?</string>
+    <string name="backup_import_confirm_text">All hosts, groups and actions in the app will be deleted and replaced by the contents of the backup. This can’t be undone.</string>
+    <string name="backup_import_confirm_yes">Delete and replace</string>
+    <string name="backup_import_running">Importing …</string>
+    <string name="backup_import_done_add">Import complete. Added: %1$s. Already there: %2$s.</string>
+    <string name="backup_import_done_replace">Import complete: %1$s.</string>
+    <plurals name="backup_import_missing_passwords">
+        <item quantity="one">%d host is still missing its password. Enter it in the host form.</item>
+        <item quantity="other">%d hosts are still missing their passwords. Enter them in the host form.</item>
+    </plurals>
+    <plurals name="backup_import_missing_keys">
+        <item quantity="one">%d host is still missing its key. Generate or import it in the host form.</item>
+        <item quantity="other">%d hosts are still missing their keys. Generate or import them in the host form.</item>
+    </plurals>
+    <string name="backup_import_failed">Import failed. Nothing was changed.</string>
+
+    <!-- ===== Hilfe ===== -->
+    <string name="help_title">help</string>
+    <string name="help_start_title">Getting started</string>
+    <string name="help_start_text">SSH actions runs commands on your computers, servers or Raspberry Pis with a single tap. You need two things:\n1. A host: the device the command should run on, with its address and login details.\n2. An action: a name, the host and the command to run.\n\nAfter that, a single tap on the action is all it takes.\n\nRequirement: an SSH server is running on the target device, and your phone can reach the device over the network.</string>
+    <string name="help_hosts_title">Hosts</string>
+    <string name="help_hosts_text">A host contains everything needed for the connection: a name of your choice, the address (IP or hostname), the port (usually 22), the username and the password or an SSH key (see “Key authentication”).\n\nTo get to the hosts, swipe from right to left on the start page or tap the arrow at the top right. To go back, swipe the other way or tap the arrow at the top left.\n\nPasswords and keys are stored encrypted on your phone; the password is masked in the form at first. Editing a host is always protected by your phone’s screen lock (PIN, pattern or fingerprint), and the edit page is protected against screenshots.\n\nSeveral actions can use the same host. If a password changes, you only update it once, in the host.\n\nEdit and move: Tap a host, or long-press it and let go, to edit it. Long-press and drag it to change the order of the hosts.</string>
+    <string name="help_keys_title">Key authentication</string>
+    <string name="help_keys_text">Instead of a password, the app can also log in with an SSH key. To do this, choose the authentication method “Key” in the host form.\n\nGenerate new key: The app creates a key pair. The private key stays on your phone. You add the public key on the host to `~/.ssh/authorized_keys`. The app can also do this for you with “Add key to host”, as long as logging in with the password still works.\n\nImport key file: To use an existing private key, e.g. from your PC, pick it in the file dialog. Delete the file from your phone afterwards, it’s stored there unencrypted.\n\nTip: Give your phone its own key. If the phone gets lost, you only need to remove this one line from `authorized_keys` on the host.\n\nPrivate keys are only included in an encrypted backup.</string>
+    <string name="help_actions_title">actions</string>
+    <string name="help_actions_text">An action consists of a name, the host and the command. The command runs as if you typed it into a terminal on the target device.\n\nImportant: The command has to run without asking anything. Commands that wait for input, such as `sudo` asking for a password, or interactive programs don’t work. Tip for `sudo`: on the target device, turn off the password prompt for this one command (keyword `NOPASSWD` in the `sudoers` file).\n\nConnection timeout: This is the longest the app waits for connection and authentication (5 to 120 seconds). After that, the command may run as long as it needs. The card shows “Running …” with the time so far.\n\n3-minute limit: If the execution takes longer than 3 minutes, the app stops waiting, disconnects and reports “Running longer than 3 minutes.” On the host, the process usually still runs to the end; the app just doesn’t report the result anymore.\n\nIf an action regularly takes longer, check “Runtime &gt;3 min. No time limit.” in its form. The app then waits until the end: the timer keeps running, and at the end you get “OK” or the error message. If the connection drops before that, for example because you close the app or switch your phone to airplane mode, the process still runs to the end on the host. The card then shows “Connection lost”. This checkbox requires a Linux or Unix shell on the host.\n\nCommands that open a window (e.g. `zenity`) or start a script that waits for something are only finished when the window is closed or the script has ended. Until then, the card shows “Running …”. If you want “OK” right away, append `&gt;/dev/null 2&gt;&amp;1 &amp;` to the command, e.g. `zenity --info --text=Hello &gt;/dev/null 2&gt;&amp;1 &amp;`. The window or script then keeps running on its own.\n\nEdit and move: Long-press an action and let go to edit it. Long-press and drag it to move it somewhere else. This works for the single actions on the start page and inside an expanded group. Each group has its own order.</string>
+    <string name="help_groups_title">Groups</string>
+    <string name="help_groups_text">Groups help you organize your actions, for example “Lights”, “Living room” or “Server”. A tap on a group expands it, another tap collapses it. Only one group is open at a time.\n\nactions without a group appear directly on the start page below the groups. Empty groups appear grayed out at the very bottom.\n\nWhen you delete a group, you’re asked whether the actions that are only in this group should be deleted too.\n\nEdit and move: Long-press a group and let go to edit it. Long-press and drag it to change the order of the groups. Empty groups always stay at the bottom.\n\nTo add an action to a group, simply drag it onto the group – this also works for empty groups. An action can be in several groups. To take it out of a group, uncheck that group in the action’s form.</string>
+    <string name="help_run_title">Running actions</string>
+    <string name="help_run_text">A tap on an action runs it right away. While it’s running, the card shows “Running …” and the time so far.\n\nAfterwards, the result appears on the card: “OK” in green on success, or the error message in red. Whether an action succeeded is decided by the exit code of the command: 0 means “OK”, anything else is an error. The message then shows the code and, if there is one, the last line of the command’s error output. Longer messages make the card taller while they’re shown. The result stays visible for a while.\n\nWhile an action is running, there’s a red X on the right of the card. Use it to stop the command on the host, after a short confirmation. The card then shows “Stopped”. Some older SSH servers don’t support this; in that case the app tells you, and the command may keep running.\n\nIf you switch to another app in the meantime, you get the result as a short pop-up message.</string>
+    <string name="help_lock_title">Locking</string>
+    <string name="help_lock_text">When creating or editing an action, you can lock it. A locked action only runs after you’ve unlocked it with your phone’s screen lock (PIN, pattern or fingerprint). This is useful for commands that shouldn’t be triggered by accident or by someone else, such as a reboot.</string>
+    <string name="help_hostkey_title">Host key</string>
+    <string name="help_hostkey_text">Every SSH server has its own key that identifies it: the host key.\n\nThe first time you connect to a host, the app shows its fingerprint and asks whether you trust it. Only then does the app log in. The app remembers the key; you can find it in the host form.\n\nIf the server sends a different key later, the app stops before logging in and reports “Host key changed”. This can be harmless, for example after the target device has been reinstalled. But it could also mean that someone is intercepting the connection.\n\nIf you know the reason, delete the old key in the host form with “Forget saved host key”. The next time you connect, the new key is shown for confirmation again. The key is also forgotten when you change the address or port of a host.</string>
+    <string name="help_backup_title">Backup (Export/Import)</string>
+    <string name="help_backup_text">Use the menu ⋮ → Export/Import to save all hosts, groups, actions and settings to a file. The page is protected by your phone’s screen lock.\n\nWhen exporting, you have two options: encrypted with an export password – then the passwords and private keys of your hosts are saved too. Or unencrypted without passwords and private keys – then addresses, usernames and commands are readable in the file, and you enter passwords or keys again after importing.\n\nImportant: Remember the export password well. Without it, an encrypted backup can’t be opened, and nobody can recover it.\n\nWhen importing, you choose whether your existing data is kept and the backup is added, or whether everything is replaced by the backup. The saved host keys are included, so you don’t have to confirm your hosts again after importing.</string>
+    <string name="help_settings_title">Settings</string>
+    <string name="help_settings_text">In the menu ⋮ → Settings you choose the app’s language and color profile.\n\nLanguage: “System language” follows your phone’s language. On Android 13 and later, you can also change the app’s language in the Android settings under Apps → SSH actions → Language.</string>
+    <string name="help_trouble_title">Troubleshooting</string>
+    <string name="help_trouble_text">“Host unreachable” or “Connection timed out”: Is the device switched on and on the same network? Are the address and port correct? When you’re away from home, you need a VPN to your home network, for example WireGuard.\n\n“Host not found”: Is the hostname spelled correctly?\n\nAuthentication failed: Check the username and password. Some SSH servers don’t allow password authentication. With key authentication: Has the public key been added on the host in `~/.ssh/authorized_keys`?\n\nHost key changed: see the section “Host key”.\n\nThe command reports an error: Try it directly in a terminal on the target device. Does it run there without asking anything? The section “Error codes” explains what the codes mean.\n\nYour own scripts only report an error if they end with a code other than 0. Tip: `set -e` at the start of the script, or a deliberate `exit 1`.\n\nThe command hangs or the execution takes longer than 3 minutes: It’s probably waiting for input or has opened a window, see the section “actions”.</string>
+    <string name="help_codes_title">Error codes</string>
+    <string name="help_codes_text">If a command ends with a code other than 0, the card shows “Error: Exit code …”. The most common codes:\n\n1 – general error, e.g. a script with `exit 1` or a program that reports an error\n2 – incorrect usage, e.g. a file that doesn’t exist (with `ls`), or an error in the script\n126 – command found but not executable (insufficient permissions, forgot `chmod +x`)\n127 – command not found (typo, program not installed or not in the search path)\n130 – interrupted (Ctrl+C)\n137 – killed (`kill -9`), often because memory ran out\n143 – terminated (`kill`)\n255 – error in the SSH connection itself\n\nOther codes are defined by the program in question, see its manual (`man`).</string>
+
+    <!-- ===== Über und Lizenzen ===== -->
+    <string name="about_title">about</string>
+    <string name="about_description">SSH actions runs commands on your own servers and devices with a single tap.</string>
+    <string name="about_author_title">Author</string>
+    <string name="about_contact_title">Contact</string>
+    <string name="about_contact_repo">Repository</string>
+    <string name="about_contact_hint">Please report bugs and suggestions as an issue on GitHub or by email.</string>
+    <string name="about_contact_issues">Issues on GitHub</string>
+    <!-- Betreff der Kontakt-E-Mail: App-Name und Version, in allen Sprachen gleich -->
+    <string name="about_email_subject" translatable="false">SSH actions %1$s</string>
+    <string name="about_no_email_app">No email app found.</string>
+    <string name="about_no_browser">No browser found.</string>
+    <string name="about_license_title">License</string>
+    <string name="about_license_text">SSH actions is free software under the GNU General Public License, version 3 or later (GPL-3.0-or-later). It comes without any warranty.</string>
+    <string name="about_license_link">License text (gnu.org)</string>
+    <string name="about_privacy_title">Privacy</string>
+    <string name="about_privacy_text">The app collects no data, needs no account and only opens the SSH connections you set up yourself. Passwords, keys and commands are stored encrypted on the device.</string>
+    <string name="about_thanks_title">Acknowledgments</string>
+    <string name="about_thanks_text">Inspired by the app SSH button by David Grootendorst.</string>
+    <string name="about_open_source_licenses">Open source licenses</string>
+    <string name="licenses_title">licenses</string>
+    <string name="licenses_intro">SSH actions uses these open source libraries. Tap one to show its license.</string>
+    <string name="licenses_link">License text online</string>
+    <string name="licenses_no_text">No license text available.</string>
+
+    <!-- ===== Fehlermeldungen ===== -->
+    <string name="error_unexpected">Unexpected error</string>
+    <string name="error_action_not_found">action not found</string>
+    <string name="error_no_password">No password saved</string>
+    <string name="ssh_error_no_key">No key saved</string>
+    <string name="ssh_error_key_unreadable">Saved key can’t be read</string>
+    <string name="ssh_error_key_rejected">Key was rejected. Has the public key been added on the host?</string>
+    <string name="error_command_empty">Command empty or unreadable</string>
+    <string name="error_host_not_found">Host not found</string>
+    <string name="error_host_unreachable">Host unreachable</string>
+    <string name="ssh_error_connect_timeout">Connection timed out</string>
+    <string name="error_login_failed">Authentication failed</string>
+    <string name="error_connection_failed">Connection failed (%1$s)</string>
+    <string name="error_disconnected">Connection lost</string>
+    <string name="error_host_key_changed">Host key changed</string>
+    <string name="hostkey_error_rejected">Host key not confirmed</string>
+    <string name="hostkey_error_not_visible">New host key – run the action once in the app</string>
+    <string name="error_exit_code">Exit code %1$d</string>
+    <string name="error_exit_code_detail">Exit code %1$d: %2$s</string>
+</resources>

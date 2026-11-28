@@ -1,0 +1,25 @@
+<p>SSH actions runs commands on your own servers and devices with a single tap. You set up a command once as an action. Tapping it connects via SSH, runs the command and shows whether it succeeded.</p>
+<p>The app is a remote trigger, not a terminal. It shows "OK", or an error with the exit code and the last line of the error output. Normal command output is not shown.</p>
+<p><b>Features</b></p>
+<ul>
+<li>Hosts with password or key authentication</li>
+<li>Generate an Ed25519 key in the app or import a key file (OpenSSH, PEM, PKCS#8, PuTTY; Ed25519, ECDSA, RSA), and add the public key to the host from within the app</li>
+<li>Host key check: the fingerprint must be confirmed on the first connection; a changed host key stops the connection</li>
+<li>Groups: an action can be in no group, one group or several groups; groups open and close on the start page</li>
+<li>Change the order of groups, actions and hosts by dragging</li>
+<li>Long-running commands without time limit; the command keeps running on the host if the connection drops</li>
+<li>Stop a running action</li>
+<li>Optional lock per action: run only after unlocking with fingerprint or PIN; editing hosts and actions always requires unlocking</li>
+<li>A short pop-up message when an action finishes while the app is in the background</li>
+<li>Backup: export and import of all data, optionally encrypted with a password</li>
+<li>Color profiles; English and German</li>
+</ul>
+<p><b>Privacy</b></p>
+<ul>
+<li>No tracking, no ads, no analytics, no account</li>
+<li>The app only connects to the hosts you enter</li>
+<li>Passwords, private keys and commands are stored encrypted on the device (AES-256-GCM with a key in the Android Keystore)</li>
+<li>App data is excluded from Android cloud backup</li>
+<li>Screenshots are blocked on screens that show credentials</li>
+</ul>
+<p>Requires Android 10 or newer. SSH actions is free software, licensed under GPL-3.0-or-later.</p>

@@ -1,0 +1,48 @@
+*.iml
+.gradle
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+
+# --- Ergänzungen ---
+# Kotlin-Zwischenspeicher (Kotlin 2.x)
+.kotlin/
+# Persönliche Android-Studio-Dateien
+/.idea/deviceManager.xml
+/.idea/deploymentTargetSelector.xml
+/.idea/shelf/
+# Gebaute Apps (z. B. aus "Generate Signed App Bundle / APK")
+*.apk
+*.aab
+/app/release/
+/app/debug/
+# Signaturschlüssel und Zugangsdaten dazu
+*.jks
+*.keystore
+keystore.properties
+# Persönliche Anweisungen für Claude Code (nicht öffentlich)
+CLAUDE.local.md
+
+# Weitere Schlüssel- und Zertifikatsformate
+*.p12
+*.pem
+*.pepk
+
+# Lokale Claude-Code-Einstellungen
+.claude/settings.local.json
+
+# Speicherabbilder aus dem Profiler
+*.hprof
+
+# Arbeitsberichte von Claude Code (nicht öffentlich)
+/_*.md

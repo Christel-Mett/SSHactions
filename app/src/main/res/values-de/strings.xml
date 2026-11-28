@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SSH actions – deutsche Texte (später res/values-de/strings.xml).
+    Der App-Name "SSH actions" (app_name) steht nur in der englischen Grunddatei, nicht hier.
+    Seitenüberschriften im Kopf (actions_title, hosts_title, settings_title, help_title, backup_title, about_title,
+    licenses_title, die Formulartitel *_form_title_* und die Pfeil-Texte actions_arrow_hosts/hosts_arrow_actions)
+    sind bewusst komplett kleingeschrieben, auch Substantive.
+    Menü, Knöpfe, Dialogtitel, Karten- und Abschnittsüberschriften bleiben normal geschrieben.
+    Regeln: "action" immer klein. Absätze mit \n\n. Text in `Backticks` erscheint in Festbreitenschrift und wird
+    nicht übersetzt. Deutsche Anführungszeichen „…“ brauchen kein Schützen.
+    Zusammengelegt aus alten IDs: backup_password_show → common_show, backup_password_hide → common_hide, backup_import_cancel → common_cancel, host_key_cancel → common_cancel, hostkey_dialog_cancel → common_cancel, backup_import_password → backup_password, host_key_ok → common_ok, action_cancel_yes → common_yes, action_cancel_no → common_no, backup_import_counts → counts_summary (+ hosts_count/groups_count/actions_count).
+-->
+<resources>
+
+    <!-- ===== Allgemein: gemeinsame Knöpfe, Felder und Zählwörter ===== -->
+    <string name="common_save">Speichern</string>
+    <string name="common_cancel">Abbrechen</string>
+    <string name="common_delete">Löschen</string>
+    <string name="common_ok">OK</string>
+    <string name="common_yes">Ja</string>
+    <string name="common_no">Nein</string>
+    <string name="common_show">Zeigen</string>
+    <string name="common_hide">Verbergen</string>
+    <string name="form_label">Bezeichnung</string>
+    <string name="delete_confirm_text">„%1$s“ wird endgültig gelöscht.</string>
+    <string name="version">Version %1$s</string>
+    <!-- Zählwörter: Einzahl/Mehrzahl. Werden auch zu Aufzählungen zusammengesetzt (counts_summary). -->
+    <plurals name="actions_count">
+        <item quantity="one">%d action</item>
+        <item quantity="other">%d actions</item>
+    </plurals>
+    <plurals name="hosts_count">
+        <item quantity="one">%d Host</item>
+        <item quantity="other">%d Hosts</item>
+    </plurals>
+    <plurals name="groups_count">
+        <item quantity="one">%d Gruppe</item>
+        <item quantity="other">%d Gruppen</item>
+    </plurals>
+    <string name="counts_summary">%1$s, %2$s, %3$s</string>
+
+    <!-- ===== Bedienungshilfen (nur zum Vorlesen, z. B. TalkBack) ===== -->
+    <string name="cd_back">Zurück</string>
+    <string name="cd_menu">Menü</string>
+    <string name="cd_form_cancel">Abbrechen, ohne zu speichern</string>
+    <string name="cd_form_save">Speichern</string>
+    <string name="cd_expand">Aufklappen</string>
+    <string name="cd_collapse">Zuklappen</string>
+    <string name="cd_add_group">Neue Gruppe anlegen</string>
+    <string name="cd_add_action">Neue action anlegen</string>
+    <string name="cd_add_host">Neuen Host anlegen</string>
+    <string name="cd_run">Ausführen</string>
+    <string name="cd_edit">Bearbeiten</string>
+    <string name="cd_open_link">Im Browser öffnen</string>
+    <string name="cd_write_email">E-Mail schreiben</string>
+    <string name="action_cancel_description">action abbrechen</string>
+
+    <!-- ===== Startseite und Menü ===== -->
+    <string name="actions_title">actions</string>
+    <string name="actions_arrow_hosts">hosts</string>
+    <string name="menu_settings">Einstellungen</string>
+    <string name="menu_backup">Export/Import</string>
+    <string name="menu_help">Hilfe</string>
+    <string name="menu_about">Über SSH actions</string>
+    <string name="add_group">Gruppe</string>
+    <string name="add_action">action</string>
+    <string name="actions_empty">Noch keine actions vorhanden</string>
+    <string name="group_empty">leer</string>
+
+    <!-- ===== action-Karte und Ausführung ===== -->
+    <string name="status_ok">OK</string>
+    <string name="status_failed">Fehler: %1$s</string>
+    <string name="status_no_host">Kein Host</string>
+    <string name="status_locked">Gesperrt</string>
+    <string name="action_running">Läuft … %1$s</string>
+    <string name="ssh_long_running">Ausführung dauert länger als %1$d Minuten.</string>
+    <string name="action_cancelled">Abgebrochen</string>
+    <string name="action_cancel_unsupported">Abbrechen wird vom Host nicht unterstützt – der Befehl läuft evtl. weiter.</string>
+    <string name="action_cancel_question">action abbrechen?</string>
+    <!-- Toasts (nur wenn die App nicht sichtbar ist); %1$s = Name der action -->
+    <string name="toast_already_running">Läuft bereits: %1$s</string>
+    <string name="toast_running">Läuft: %1$s</string>
+    <string name="toast_ok">OK: %1$s</string>
+    <string name="toast_failed">Fehler: %1$s – %2$s</string>
+    <string name="ssh_long_running_toast">%1$s: Ausführung dauert länger als %2$d Minuten.</string>
+
+    <!-- ===== Entsperren ===== -->
+    <string name="unlock_title">SSH actions entsperren</string>
+    <string name="unlock_no_screen_lock">Bitte richte zuerst eine Displaysperre auf dem Handy ein.</string>
+    <string name="unlock_reason_run">Zum Ausführen von „%1$s“</string>
+    <string name="unlock_reason_new_action">Zum Anlegen einer neuen action</string>
+    <string name="unlock_reason_edit_action">Zum Anzeigen oder Bearbeiten der action</string>
+    <string name="unlock_reason_edit_host">Zum Anzeigen oder Bearbeiten des Hosts</string>
+    <string name="unlock_reason_delete_group">Zum Löschen der Gruppe samt ihrer actions</string>
+    <string name="backup_unlock_reason">Zum Öffnen von Export/Import</string>
+
+    <!-- ===== Hosts: Liste ===== -->
+    <string name="hosts_title">hosts</string>
+    <string name="hosts_arrow_actions">actions</string>
+    <string name="add_host">Host</string>
+    <string name="hosts_empty">Noch keine Hosts angelegt</string>
+
+    <!-- ===== Hosts: Formular ===== -->
+    <string name="host_form_title_new">neuer host</string>
+    <string name="host_form_title_edit">host bearbeiten</string>
+    <string name="host_form_address">Hostname/IP</string>
+    <string name="host_form_port">Port</string>
+    <string name="host_form_username">Benutzername</string>
+    <string name="host_auth_title">Anmeldeart</string>
+    <string name="host_auth_password">Passwort</string>
+    <string name="host_auth_key">Schlüssel</string>
+    <string name="host_form_password">Passwort</string>
+    <string name="host_password_for_transfer">Passwort (nur zum Übertragen des Schlüssels)</string>
+    <string name="host_form_host_key">Host-Key: %1$s</string>
+    <string name="host_form_host_key_none">noch keiner gemerkt</string>
+    <string name="host_key_unreadable">nicht lesbar</string>
+    <string name="host_key_forget">Gespeicherten Host-Key vergessen</string>
+    <string name="hostkey_forget_title">Host-Key vergessen?</string>
+    <string name="hostkey_forget_text">Beim nächsten Verbinden zeigt dir die App den neuen Schlüssel des Servers zur Bestätigung an. Mach das nur, wenn sich der Schlüssel deines Servers wirklich geändert hat.</string>
+    <string name="host_key_forget_confirm">Vergessen</string>
+    <string name="host_delete">Host löschen</string>
+    <string name="host_delete_title">Host löschen?</string>
+    <string name="host_delete_question">„%1$s“ wird von %2$s benutzt. Was soll damit passieren?</string>
+    <string name="host_delete_keep">Behalten (ohne Host, nicht ausführbar)</string>
+    <string name="host_delete_with_actions">Mitlöschen</string>
+
+    <!-- ===== Hosts: Anmeldung mit SSH-Schlüssel ===== -->
+    <string name="host_key_none">Noch kein Schlüssel. Erzeuge einen neuen oder importiere eine Schlüsseldatei.</string>
+    <string name="host_key_public">Öffentlicher Schlüssel:</string>
+    <string name="host_key_generate">Neuen Schlüssel erzeugen</string>
+    <string name="host_key_generating">Schlüssel wird erzeugt …</string>
+    <string name="host_key_generate_failed">Schlüssel konnte nicht erzeugt werden.</string>
+    <string name="host_key_share">Teilen</string>
+    <string name="host_key_share_title">Öffentlichen Schlüssel teilen</string>
+    <string name="host_key_replace_title">Neuen Schlüssel erzeugen?</string>
+    <string name="host_key_replace_text">Der bisherige Schlüssel geht beim Speichern verloren. Auf dem Host muss dann der neue öffentliche Schlüssel eingetragen werden.</string>
+    <string name="host_key_replace_yes">Neu erzeugen</string>
+    <string name="host_key_import">Schlüsseldatei importieren</string>
+    <string name="host_key_importing">Schlüsseldatei wird gelesen …</string>
+    <string name="host_key_import_unreadable">Die Datei lässt sich nicht öffnen.</string>
+    <string name="host_key_import_invalid">Die Datei enthält keinen lesbaren privaten Schlüssel. Unterstützt werden Ed25519, ECDSA und RSA im OpenSSH-, PEM- oder PuTTY-Format.</string>
+    <string name="host_key_replace_import_title">Schlüssel ersetzen?</string>
+    <string name="host_key_replace_import_yes">Ersetzen</string>
+    <string name="host_key_passphrase_title">Passphrase eingeben</string>
+    <string name="host_key_passphrase_text">Diese Schlüsseldatei ist mit einer Passphrase geschützt. Sie wird nur einmal gebraucht: Danach speichert die App den Schlüssel verschlüsselt auf dem Handy.</string>
+    <string name="host_key_passphrase">Passphrase</string>
+    <string name="host_key_passphrase_wrong">Falsche Passphrase</string>
+    <string name="host_key_passphrase_ok">Übernehmen</string>
+    <string name="host_key_import_done_title">Schlüssel übernommen</string>
+    <string name="host_key_import_done_text">Lösche die Schlüsseldatei jetzt aus dem Download-Ordner, sie liegt dort unverschlüsselt.</string>
+    <string name="host_key_import_done_text_protected">Lösche die Schlüsseldatei jetzt aus dem Download-Ordner. Sie ist zwar mit der Passphrase geschützt, gehört aber nicht dauerhaft auf das Handy.</string>
+    <string name="host_key_transfer">Schlüssel auf den Host übertragen</string>
+    <string name="host_key_transfer_needs_password">Zum Übertragen muss oben das Passwort eingetragen sein.</string>
+    <string name="host_key_transferring">Host wird gespeichert, Schlüssel wird übertragen …</string>
+    <string name="host_key_transfer_failed">Übertragen fehlgeschlagen: %1$s</string>
+    <string name="host_key_transfer_write_failed">~/.ssh/authorized_keys lässt sich nicht anlegen oder beschreiben.</string>
+    <string name="host_key_transfer_no_unix">Der Host braucht eine Linux- oder Unix-Shell (Windows wird nicht unterstützt).</string>
+    <string name="host_key_transfer_login_failed">Der Schlüssel wurde eingetragen, aber die Anmeldung damit klappt noch nicht: %1$s</string>
+    <string name="host_key_transfer_ok_title">Schlüssel funktioniert</string>
+    <string name="host_key_transfer_ok_text">Anmeldung mit Schlüssel funktioniert. Gespeichertes Passwort jetzt löschen?</string>
+    <string name="host_key_transfer_delete_password">Passwort löschen</string>
+    <string name="host_key_transfer_keep_password">Behalten</string>
+    <string name="host_key_transfer_done">Schlüssel übertragen. Die Anmeldung mit Schlüssel funktioniert.</string>
+    <string name="host_key_transfer_done_password_deleted">Schlüssel übertragen. Die Anmeldung mit Schlüssel funktioniert, das Passwort ist gelöscht.</string>
+    <string name="host_key_to_password_title">Zur Anmeldung mit Passwort wechseln?</string>
+    <string name="host_key_to_password_text">Der gespeicherte Schlüssel geht beim Speichern verloren.</string>
+    <string name="host_key_to_password_yes">Wechseln</string>
+
+    <!-- ===== Host-Key beim ersten Verbinden ===== -->
+    <string name="hostkey_dialog_title">Host vertrauen?</string>
+    <string name="hostkey_dialog_intro">Erste Verbindung mit diesem Host. Vergleiche den Fingerabdruck mit dem deines Servers. Erst wenn du vertraust, meldet sich die App an.</string>
+    <string name="hostkey_dialog_host">Host: %1$s</string>
+    <string name="hostkey_dialog_address">Adresse: %1$s</string>
+    <string name="hostkey_dialog_fingerprint">Fingerabdruck:</string>
+    <string name="hostkey_dialog_trust">Vertrauen</string>
+
+    <!-- ===== actions: Formular ===== -->
+    <string name="action_form_title_new">neue action</string>
+    <string name="action_form_title_edit">action bearbeiten</string>
+    <string name="action_form_host">Host</string>
+    <string name="action_form_command">Befehl</string>
+    <string name="action_long_running">Laufzeit >3 min. kein Abbruch nach Überschreitung.</string>
+    <string name="action_connect_timeout">Verbindungs-Timeout</string>
+    <string name="action_connect_timeout_hint">5 bis 120 Sekunden (Verbinden und Anmelden)</string>
+    <string name="action_form_locked">Ausführen nur nach Entsperren</string>
+    <string name="action_form_groups">Gruppen (ohne Häkchen steht die action direkt auf der Startseite)</string>
+    <string name="action_delete">action löschen</string>
+    <string name="action_delete_title">action löschen?</string>
+
+    <!-- ===== Gruppen: Formular ===== -->
+    <string name="group_form_title_new">neue gruppe</string>
+    <string name="group_form_title_edit">gruppe bearbeiten</string>
+    <string name="group_delete">Gruppe löschen</string>
+    <string name="group_delete_title">Gruppe löschen?</string>
+    <string name="group_delete_question">In „%1$s“ liegen %2$s. Was soll damit passieren?</string>
+    <string name="group_delete_keep">Behalten (ohne andere Gruppe stehen sie direkt auf der Startseite)</string>
+    <string name="group_delete_with_actions">Mitlöschen (Entsperren nötig)</string>
+    <string name="group_delete_hint">actions, die auch in anderen Gruppen liegen, bleiben erhalten.</string>
+
+    <!-- ===== Einstellungen ===== -->
+    <string name="settings_title">einstellungen</string>
+    <string name="settings_language">Sprache</string>
+    <string name="language_system">Systemsprache</string>
+    <string name="settings_color_profile">Farbprofil</string>
+    <string name="color_profile_brown">Braun</string>
+    <string name="color_profile_green">Grün</string>
+    <string name="color_profile_blue">Blau</string>
+    <string name="color_profile_gray">Grau</string>
+
+    <!-- ===== Erster Start: Hinweis zu Benachrichtigungen ===== -->
+    <string name="notification_hint_title">Meldungen im Hintergrund</string>
+    <string name="notification_hint_text">SSH actions zeigt eine kurze Meldung, wenn eine action fertig ist, während die App nicht geöffnet ist.\n\nDafür verlangt Android die Erlaubnis für Benachrichtigungen. Andere Benachrichtigungen sendet die App nicht.</string>
+    <string name="notification_hint_continue">Weiter</string>
+
+    <!-- ===== Export/Import ===== -->
+    <string name="backup_title">export/import</string>
+    <string name="backup_export_title">Export</string>
+    <string name="backup_export_intro">Sichert alle Hosts, Gruppen, actions und Einstellungen in eine Datei.</string>
+    <string name="backup_export_button">Exportieren …</string>
+    <string name="backup_mode_encrypted">Verschlüsselt, mit Passwörtern und Schlüsseln (empfohlen)</string>
+    <string name="backup_mode_plain">Unverschlüsselt, ohne Passwörter und private Schlüssel</string>
+    <string name="backup_password">Export-Passwort</string>
+    <string name="backup_password_repeat">Export-Passwort wiederholen</string>
+    <string name="backup_password_hint">Merke dir dieses Passwort gut. Ohne es lässt sich die Sicherung nicht mehr öffnen.</string>
+    <string name="backup_password_too_short">Mindestens 8 Zeichen</string>
+    <string name="backup_password_mismatch">Die beiden Passwörter stimmen nicht überein</string>
+    <string name="backup_export_encrypting">Sicherung wird verschlüsselt, bitte warten …</string>
+    <string name="backup_plain_hint">Adressen, Benutzernamen und Befehle sind in der Datei lesbar.</string>
+    <string name="backup_export_running">Sicherung wird erstellt …</string>
+    <string name="backup_export_done">Gespeichert: %1$s.</string>
+    <string name="backup_export_failed">Speichern fehlgeschlagen.</string>
+    <string name="backup_import_title">Import</string>
+    <string name="backup_import_intro">Liest eine Sicherung wieder ein.</string>
+    <string name="backup_import_button">Sicherung auswählen …</string>
+    <string name="backup_import_reading">Datei wird gelesen …</string>
+    <string name="backup_import_unreadable">Die Datei lässt sich nicht öffnen. Es wurde nichts verändert.</string>
+    <string name="backup_import_invalid">Diese Datei ist keine gültige Sicherung von SSH actions. Es wurde nichts verändert.</string>
+    <string name="backup_import_too_new">Diese Sicherung stammt von einer neueren Version von SSH actions und kann hier nicht gelesen werden. Es wurde nichts verändert.</string>
+    <string name="backup_import_file">Datei: %1$s</string>
+    <string name="backup_import_password_needed">Diese Sicherung ist verschlüsselt. Gib das Export-Passwort ein.</string>
+    <string name="backup_import_open">Öffnen</string>
+    <string name="backup_import_decrypting">Wird entschlüsselt, bitte warten …</string>
+    <string name="backup_import_wrong_password">Falsches Passwort oder beschädigte Datei. Es wurde nichts verändert.</string>
+    <string name="backup_import_summary_title">Inhalt der Sicherung</string>
+    <string name="backup_import_created">Erstellt am %1$s</string>
+    <string name="backup_import_with_passwords">Passwörter und private Schlüssel sind enthalten.</string>
+    <string name="backup_import_without_passwords">Passwörter und private Schlüssel sind nicht enthalten.</string>
+    <string name="backup_import_mode_question">Was soll mit den vorhandenen Daten passieren?</string>
+    <string name="backup_import_mode_add">Vorhandene behalten und hinzufügen</string>
+    <string name="backup_import_mode_add_hint">Bestehendes bleibt. Neues aus der Sicherung kommt dazu, schon Vorhandenes wird nicht doppelt angelegt. Reihenfolge und Einstellungen werden aus der Sicherung übernommen; was nur in der App steht, folgt dahinter.</string>
+    <string name="backup_import_mode_replace">Vorhandene löschen und ersetzen</string>
+    <string name="backup_import_mode_replace_hint">Danach steht nur noch der Inhalt der Sicherung in der App, einschließlich der Einstellungen.</string>
+    <string name="backup_import_run">Importieren</string>
+    <string name="backup_import_confirm_title">Alle vorhandenen Daten löschen?</string>
+    <string name="backup_import_confirm_text">Alle Hosts, Gruppen und actions in der App werden gelöscht und durch den Inhalt der Sicherung ersetzt. Das lässt sich nicht rückgängig machen.</string>
+    <string name="backup_import_confirm_yes">Löschen und ersetzen</string>
+    <string name="backup_import_running">Wird importiert …</string>
+    <string name="backup_import_done_add">Import abgeschlossen. Hinzugefügt: %1$s. Schon vorhanden: %2$s.</string>
+    <string name="backup_import_done_replace">Import abgeschlossen: %1$s.</string>
+    <plurals name="backup_import_missing_passwords">
+        <item quantity="one">Bei %d Host fehlt noch das Passwort. Trag es im Host-Formular ein.</item>
+        <item quantity="other">Bei %d Hosts fehlt noch das Passwort. Trag es im Host-Formular ein.</item>
+    </plurals>
+    <plurals name="backup_import_missing_keys">
+        <item quantity="one">Bei %d Host fehlt noch der Schlüssel. Erzeuge oder importiere ihn im Host-Formular.</item>
+        <item quantity="other">Bei %d Hosts fehlt noch der Schlüssel. Erzeuge oder importiere ihn im Host-Formular.</item>
+    </plurals>
+    <string name="backup_import_failed">Import fehlgeschlagen. Es wurde nichts verändert.</string>
+
+    <!-- ===== Hilfe ===== -->
+    <string name="help_title">hilfe</string>
+    <string name="help_start_title">Erste Schritte</string>
+    <string name="help_start_text">SSH actions führt per Fingertipp Befehle auf deinen Rechnern, Servern oder einem Raspberry Pi aus. Dafür brauchst du zwei Dinge:\n1. Einen Host: das Gerät, auf dem der Befehl laufen soll, mit Adresse und Zugangsdaten.\n2. Eine action: einen Namen, den Host und den Befehl, der ausgeführt werden soll.\n\nDanach genügt ein Tipp auf die action.\n\nVoraussetzung: Auf dem Zielgerät läuft ein SSH-Server, und dein Handy kann das Gerät im Netzwerk erreichen.</string>
+    <string name="help_hosts_title">Hosts</string>
+    <string name="help_hosts_text">Ein Host enthält alles, was für die Verbindung nötig ist: einen Namen deiner Wahl, die Adresse (IP oder Hostname), den Port (meist 22), den Benutzernamen und das Passwort oder einen SSH-Schlüssel (siehe „Anmeldung mit Schlüssel“).\n\nZu den Hosts gelangst du, indem du auf der Startseite von rechts nach links wischst oder oben rechts auf den Pfeil tippst. Zurück geht es mit Wischen in die andere Richtung oder über den Pfeil oben links.\n\nPasswort bzw. Schlüssel werden verschlüsselt auf dem Handy gespeichert, das Passwort wird im Formular zunächst verdeckt angezeigt. Das Bearbeiten eines Hosts ist immer durch die Displaysperre deines Handys geschützt (PIN, Muster oder Fingerabdruck), und die Bearbeitungsseite ist vor Screenshots geschützt.\n\nMehrere actions können denselben Host nutzen. Ändert sich ein Passwort, passt du es nur einmal beim Host an.\n\nBearbeiten und verschieben: Tippe auf einen Host oder halte ihn lange gedrückt und lass wieder los, um ihn zu bearbeiten. Hältst du ihn lange gedrückt und ziehst ihn, kannst du die Reihenfolge der Hosts ändern.</string>
+    <string name="help_keys_title">Anmeldung mit Schlüssel</string>
+    <string name="help_keys_text">Statt mit einem Passwort kann sich die App auch mit einem SSH-Schlüssel anmelden. Wähle dazu im Host-Formular die Anmeldeart „Schlüssel“.\n\nNeuen Schlüssel erzeugen: Die App erzeugt ein Schlüsselpaar. Der private Schlüssel bleibt auf dem Handy. Den öffentlichen Schlüssel trägst du auf dem Host in `~/.ssh/authorized_keys` ein. Das kann die App auch selbst über „Schlüssel auf den Host übertragen“ erledigen, solange die Anmeldung mit Passwort noch funktioniert.\n\nSchlüsseldatei importieren: Einen vorhandenen privaten Schlüssel, z. B. vom PC, übernimmst du über den Dateidialog. Lösche die Datei danach vom Handy, dort liegt sie unverschlüsselt.\n\nTipp: Gib dem Handy einen eigenen Schlüssel. Geht es verloren, entfernst du auf dem Host nur diese eine Zeile aus `authorized_keys`.\n\nPrivate Schlüssel werden nur in einer verschlüsselten Sicherung mitgesichert.</string>
+    <string name="help_actions_title">actions</string>
+    <string name="help_actions_text">Eine action besteht aus einem Namen, dem Host und dem Befehl. Der Befehl wird so ausgeführt, als würdest du ihn auf dem Zielgerät im Terminal eintippen.\n\nWichtig: Der Befehl muss ohne Rückfragen durchlaufen. Befehle, die auf eine Eingabe warten, etwa `sudo` mit Passwortabfrage oder interaktive Programme, funktionieren nicht. Tipp für `sudo`: Auf dem Zielgerät für diesen einen Befehl die Passwortabfrage abschalten (Stichwort `NOPASSWD` in der `sudoers`-Datei).\n\nVerbindungs-Timeout: So lange wartet die App höchstens auf Verbindung und Anmeldung (5 bis 120 Sekunden). Danach darf der Befehl so lange laufen, wie er braucht. Die Karte zeigt „Läuft …“ mit der bisherigen Laufzeit.\n\nGrenze von 3 Minuten: Dauert die Ausführung länger als 3 Minuten, hört die App auf zu warten, trennt die Verbindung und meldet „Ausführung dauert länger als 3 Minuten.“ Auf dem Host läuft der Vorgang in der Regel trotzdem bis zum Ende weiter, nur das Ergebnis meldet die App dann nicht mehr.\n\nDauert die Ausführung einer action regelmäßig länger, setzt du in ihrem Formular das Häkchen „Laufzeit &gt;3 min. kein Abbruch nach Überschreitung.“. Dann wartet die App bis zum Ende: Der Zähler läuft weiter, und zum Schluss kommt „OK“ oder die Fehlermeldung. Reißt die Verbindung vorher ab, etwa weil du die App schließt oder das Handy in den Flugmodus schaltest, läuft der Vorgang auf dem Host trotzdem zu Ende. Die Karte zeigt dann „Verbindung abgebrochen“. Das Häkchen braucht auf dem Host eine Linux- oder Unix-Shell.\n\nBefehle, die ein Fenster öffnen (z. B. `zenity`) oder ein Skript starten, das auf etwas wartet, sind erst fertig, wenn das Fenster geschlossen bzw. das Skript beendet ist. So lange zeigt die Karte „Läuft …“. Soll gleich „OK“ kommen, häng an den Befehl `&gt;/dev/null 2&gt;&amp;1 &amp;` an, z. B. `zenity --info --text=Hallo &gt;/dev/null 2&gt;&amp;1 &amp;`. Das Fenster bzw. das Skript läuft dann für sich weiter.\n\nBearbeiten und verschieben: Halte eine action lange gedrückt und lass wieder los, um sie zu bearbeiten. Hältst du sie lange gedrückt und ziehst sie, kannst du sie an eine andere Stelle verschieben. Das geht bei den einzelnen actions auf der Startseite und innerhalb einer aufgeklappten Gruppe. Jede Gruppe hat ihre eigene Reihenfolge.</string>
+    <string name="help_groups_title">Gruppen</string>
+    <string name="help_groups_text">Mit Gruppen ordnest du deine actions, zum Beispiel „Licht“, „Wohnzimmer“ oder „Server“. Ein Tipp auf eine Gruppe klappt sie auf, ein weiterer klappt sie wieder zu. Es ist immer nur eine Gruppe gleichzeitig offen.\n\nactions ohne Gruppe stehen direkt auf der Startseite unterhalb der Gruppen. Leere Gruppen erscheinen ausgegraut ganz unten.\n\nBeim Löschen einer Gruppe wirst du gefragt, ob die actions, die nur in dieser Gruppe liegen, mitgelöscht werden sollen.\n\nBearbeiten und verschieben: Halte eine Gruppe lange gedrückt und lass wieder los, um sie zu bearbeiten. Hältst du sie lange gedrückt und ziehst sie, kannst du die Reihenfolge der Gruppen ändern. Leere Gruppen bleiben immer unten.\n\nUm eine action einer Gruppe hinzuzufügen, ziehst du sie einfach auf die Gruppe, das geht auch bei leeren Gruppen. Eine action kann in mehreren Gruppen liegen. Aus einer Gruppe herausnehmen kannst du sie im Formular der action, indem du das Häkchen bei der Gruppe entfernst.</string>
+    <string name="help_run_title">actions ausführen</string>
+    <string name="help_run_text">Ein Tipp auf eine action führt sie sofort aus. Während sie läuft, zeigt die Karte „Läuft …“ und die bisherige Laufzeit.\n\nDanach erscheint die Rückmeldung in der Karte: „OK“ in Grün bei Erfolg, bei einem Fehler die Fehlermeldung in Rot. Ob eine action erfolgreich war, entscheidet der Exit-Code des Befehls: 0 bedeutet „OK“, alles andere ist ein Fehler. Die Meldung nennt dann den Code und, falls vorhanden, die letzte Zeile der Fehlermeldung des Befehls. Längere Meldungen machen die Karte höher, solange sie zu sehen sind. Die Rückmeldung bleibt eine Weile stehen.\n\nSolange eine action läuft, steht rechts auf der Karte ein rotes X. Damit brichst du den Befehl auf dem Host ab, nach einer kurzen Rückfrage. Die Karte zeigt dann „Abgebrochen“. Manche ältere SSH-Server unterstützen das nicht; dann meldet die App das, und der Befehl läuft womöglich weiter.\n\nWechselst du währenddessen zu einer anderen App, bekommst du die Rückmeldung als kurze Einblendung.</string>
+    <string name="help_lock_title">Sperren</string>
+    <string name="help_lock_text">Beim Anlegen oder Bearbeiten einer action kannst du sie sperren. Eine gesperrte action läuft erst, nachdem du sie mit der Displaysperre deines Handys freigegeben hast (PIN, Muster oder Fingerabdruck). Das ist sinnvoll für Befehle, die nicht versehentlich oder von anderen ausgelöst werden sollen, etwa einen Neustart.</string>
+    <string name="help_hostkey_title">Host-Key</string>
+    <string name="help_hostkey_text">Jeder SSH-Server hat einen eigenen Schlüssel, an dem man ihn erkennt, den Host-Key.\n\nBeim ersten Verbinden mit einem Host zeigt die App dessen Fingerabdruck und fragt, ob du ihm vertraust. Erst danach meldet sich die App an. Die App merkt sich den Schlüssel, du findest ihn im Host-Formular.\n\nSchickt der Server später einen anderen Schlüssel, bricht die App ab, bevor sie sich anmeldet, und meldet „Host-Key geändert“. Das kann harmlos sein, etwa nach einer Neuinstallation des Zielgeräts. Es kann aber auch bedeuten, dass sich jemand dazwischengeschaltet hat.\n\nKennst du den Grund, löschst du im Host-Formular den alten Schlüssel über „Gespeicherten Host-Key vergessen“. Beim nächsten Verbinden wird der neue Schlüssel wieder zur Bestätigung angezeigt. Der Schlüssel wird auch vergessen, wenn du Adresse oder Port eines Hosts änderst.</string>
+    <string name="help_backup_title">Sicherung (Export/Import)</string>
+    <string name="help_backup_text">Über das Menü ⋮ → Export/Import sicherst du alle Hosts, Gruppen, actions und Einstellungen in eine Datei. Die Seite ist durch die Displaysperre deines Handys geschützt.\n\nBeim Export hast du zwei Möglichkeiten: Verschlüsselt mit einem Export-Passwort, dann werden auch die Passwörter und privaten Schlüssel deiner Hosts gesichert. Oder unverschlüsselt ohne Passwörter und private Schlüssel, dann sind Adressen, Benutzernamen und Befehle in der Datei lesbar, und Passwörter bzw. Schlüssel trägst du nach dem Import neu ein.\n\nWichtig: Merke dir das Export-Passwort gut. Ohne es lässt sich eine verschlüsselte Sicherung nicht mehr öffnen, und niemand kann sie wiederherstellen.\n\nBeim Import wählst du, ob deine vorhandenen Daten erhalten bleiben und die Sicherung hinzugefügt wird oder ob alles durch die Sicherung ersetzt wird. Die gespeicherten Host-Keys werden mitgesichert, deshalb musst du deine Hosts nach dem Import nicht neu bestätigen.</string>
+    <string name="help_settings_title">Einstellungen</string>
+    <string name="help_settings_text">Über das Menü ⋮ → Einstellungen wählst du die Sprache und das Farbprofil der App.\n\nSprache: „Systemsprache“ folgt der Sprache deines Handys. Ab Android 13 kannst du die Sprache der App auch in den Android-Einstellungen unter Apps → SSH actions → Sprache ändern.</string>
+    <string name="help_trouble_title">Wenn etwas nicht klappt</string>
+    <string name="help_trouble_text">„Host nicht erreichbar“ oder „Zeitüberschreitung beim Verbinden“: Ist das Gerät eingeschaltet und im selben Netzwerk? Stimmen Adresse und Port? Unterwegs brauchst du ein VPN zu deinem Heimnetz, zum Beispiel WireGuard.\n\n„Host nicht gefunden“: Ist der Hostname richtig geschrieben?\n\nAnmeldung fehlgeschlagen: Benutzername und Passwort prüfen. Manche SSH-Server erlauben keine Anmeldung mit Passwort. Bei Anmeldung mit Schlüssel: Ist der öffentliche Schlüssel auf dem Host in `~/.ssh/authorized_keys` eingetragen?\n\nHost-Key geändert: siehe Abschnitt „Host-Key“.\n\nDer Befehl meldet einen Fehler: Probiere ihn direkt auf dem Zielgerät im Terminal aus. Läuft er dort ohne Rückfrage durch? Was die Codes bedeuten, steht im Abschnitt „Fehlercodes“.\n\nEigene Skripte melden einen Fehler nur, wenn sie mit einem Code ungleich 0 enden. Tipp: `set -e` am Anfang des Skripts oder gezielt `exit 1`.\n\nDer Befehl hängt oder die Ausführung dauert länger als 3 Minuten: Wahrscheinlich wartet er auf eine Eingabe oder hat ein Fenster geöffnet, siehe Abschnitt „actions“.</string>
+    <string name="help_codes_title">Fehlercodes</string>
+    <string name="help_codes_text">Endet ein Befehl mit einem Code ungleich 0, zeigt die Karte „Fehler: Exit-Code …“. Die häufigsten Codes:\n\n1 – allgemeiner Fehler, z. B. ein Skript mit `exit 1` oder ein Programm, das einen Fehler meldet\n2 – falsche Benutzung, z. B. eine Datei, die es nicht gibt (bei `ls`), oder ein Fehler im Skript\n126 – Befehl gefunden, aber nicht ausführbar (fehlende Rechte, `chmod +x` vergessen)\n127 – Befehl nicht gefunden (Tippfehler, Programm nicht installiert oder nicht im Suchpfad)\n130 – abgebrochen (Strg+C)\n137 – hart beendet (`kill -9`), oft weil der Speicher voll war\n143 – beendet (`kill`)\n255 – Fehler in der SSH-Verbindung selbst\n\nAndere Codes legt das jeweilige Programm fest, siehe dessen Anleitung (`man`).</string>
+
+    <!-- ===== Über und Lizenzen ===== -->
+    <string name="about_title">über</string>
+    <string name="about_description">SSH actions führt per Fingertipp Befehle auf deinen eigenen Servern und Geräten aus.</string>
+    <string name="about_author_title">Autor</string>
+    <string name="about_contact_title">Kontakt</string>
+    <string name="about_contact_repo">Repository</string>
+    <string name="about_contact_hint">Fehler und Vorschläge bitte als Issue auf GitHub oder per E-Mail.</string>
+    <string name="about_contact_issues">Issues auf GitHub</string>
+    <string name="about_no_email_app">Keine E-Mail-App gefunden.</string>
+    <string name="about_no_browser">Kein Browser gefunden.</string>
+    <string name="about_license_title">Lizenz</string>
+    <string name="about_license_text">SSH actions ist freie Software unter der GNU General Public License, Version 3 oder neuer (GPL-3.0-or-later). Sie wird ohne jede Gewährleistung bereitgestellt.</string>
+    <string name="about_license_link">Lizenztext (gnu.org)</string>
+    <string name="about_privacy_title">Datenschutz</string>
+    <string name="about_privacy_text">Die App sammelt keine Daten, braucht kein Konto und baut nur die SSH-Verbindungen auf, die du selbst einrichtest. Passwörter, Schlüssel und Befehle werden verschlüsselt auf dem Gerät gespeichert.</string>
+    <string name="about_thanks_title">Danksagung</string>
+    <string name="about_thanks_text">Inspiriert von der App SSH button von David Grootendorst.</string>
+    <string name="about_open_source_licenses">Open-Source-Lizenzen</string>
+    <string name="licenses_title">lizenzen</string>
+    <string name="licenses_intro">SSH actions verwendet diese Open-Source-Bibliotheken. Tippe auf eine Bibliothek, um ihre Lizenz anzuzeigen.</string>
+    <string name="licenses_link">Lizenztext im Internet</string>
+    <string name="licenses_no_text">Kein Lizenztext hinterlegt.</string>
+
+    <!-- ===== Fehlermeldungen ===== -->
+    <string name="error_unexpected">Unerwarteter Fehler</string>
+    <string name="error_action_not_found">action nicht gefunden</string>
+    <string name="error_no_password">Kein Passwort gespeichert</string>
+    <string name="ssh_error_no_key">Kein Schlüssel gespeichert</string>
+    <string name="ssh_error_key_unreadable">Gespeicherter Schlüssel nicht lesbar</string>
+    <string name="ssh_error_key_rejected">Schlüssel wurde abgelehnt. Ist der öffentliche Schlüssel auf dem Host eingetragen?</string>
+    <string name="error_command_empty">Befehl leer oder nicht lesbar</string>
+    <string name="error_host_not_found">Host nicht gefunden</string>
+    <string name="error_host_unreachable">Host nicht erreichbar</string>
+    <string name="ssh_error_connect_timeout">Zeitüberschreitung beim Verbinden</string>
+    <string name="error_login_failed">Anmeldung fehlgeschlagen</string>
+    <string name="error_connection_failed">Verbindung fehlgeschlagen (%1$s)</string>
+    <string name="error_disconnected">Verbindung abgebrochen</string>
+    <string name="error_host_key_changed">Host-Key geändert</string>
+    <string name="hostkey_error_rejected">Host-Key nicht bestätigt</string>
+    <string name="hostkey_error_not_visible">Neuer Host-Key – action einmal in der App ausführen</string>
+    <string name="error_exit_code">Exit-Code %1$d</string>
+    <string name="error_exit_code_detail">Exit-Code %1$d: %2$s</string>
+</resources>

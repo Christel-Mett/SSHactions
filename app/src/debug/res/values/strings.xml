@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Nur für die Debug-Version (de.mymadworld.sshactions.debug): eigener Name, damit sie neben der
+    Release-Version erkennbar ist. app_name steht nur in values (nicht in values-de), daher gilt
+    dieser Name in allen Sprachen.
+-->
+<resources>
+    <string name="app_name" translatable="false">SSH actions debug</string>
+</resources>
