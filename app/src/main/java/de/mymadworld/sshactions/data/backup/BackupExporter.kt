@@ -28,23 +28,25 @@ import java.time.temporal.ChronoUnit
  *     "hosts":   [ { id, label, address, port, username, authType, hostKey?, sortOrder, password?,
  *                    publicKey?, privateKey? } ],
  *     "groups":  [ { id, label, sortOrder } ],
- *     "actions": [ { id, label, hostId?, command, locked, sortOrder, timeoutSeconds, longRunning } ],
+ *     "actions": [ { id, label, hostId?, command, locked, sortOrder, timeoutSeconds, longRunning, uuid } ],
  *     "members": [ { actionId, groupId, sortOrder } ]
  *   }
  * }
  * Die ids gelten nur innerhalb der Datei; beim Import werden sie neu vergeben.
+ * uuid ist dagegen die feste Kennung der action und bleibt beim Import erhalten (für Widgets).
  *
  * Verschlüsselt ("encrypted": true) enthält "data" stattdessen das obige data-Objekt
  * verschlüsselt (Base64), dazu stehen "kdf" und "cipher" im Kopf (siehe BackupCrypto).
  * Nur verschlüsselte Sicherungen enthalten die Passwörter und privaten Schlüssel der Hosts.
  *
  * Versionen: 1 = bis Datenbank 6 (ohne SSH-Schlüssel); 2 = mit publicKey/privateKey (authType "KEY");
- * 3 = actions mit longRunning (Datenbank 8); timeoutSeconds ist seitdem der Verbindungs-Timeout.
+ * 3 = actions mit longRunning (Datenbank 8); timeoutSeconds ist seitdem der Verbindungs-Timeout;
+ * 4 = actions mit uuid (Datenbank 9).
  * Der Leser (BackupReader) kann alle Versionen bis FORMAT_VERSION.
  */
 object BackupFormat {
     const val FORMAT_NAME = "sshactions-backup"
-    const val FORMAT_VERSION = 3
+    const val FORMAT_VERSION = 4
 }
 
 /** Erstellt Sicherungen aller Daten. */
@@ -142,6 +144,7 @@ class BackupExporter(private val context: Context) {
                 .put("sortOrder", action.sortOrder)
                 .put("timeoutSeconds", action.timeoutSeconds)
                 .put("longRunning", action.longRunning)
+                .put("uuid", action.uuid)
             action.hostId?.let { json.put("hostId", it) }
             actionArray.put(json)
         }

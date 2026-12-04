@@ -292,8 +292,15 @@ class MainActivity : FragmentActivity() {
                         DisposableEffect(Unit) {
                             val activityLifecycle = this@MainActivity.lifecycle
                             val observer = LifecycleEventObserver { _, event ->
-                                if (event == Lifecycle.Event.ON_STOP && !isChangingConfigurations) {
+                                // nicht, solange der Launcher wegen eines Widgets nachfragt
+                                if (event == Lifecycle.Event.ON_STOP && !isChangingConfigurations &&
+                                    !actionViewModel.keepFormOpenOnStop
+                                ) {
                                     closeForm()
+                                }
+                                // Zurück aus der Abfrage (auch wenn sie die App nur verdeckt hat): wieder normal schließen
+                                if (event == Lifecycle.Event.ON_RESUME) {
+                                    actionViewModel.keepFormOpenOnStop = false
                                 }
                             }
                             activityLifecycle.addObserver(observer)

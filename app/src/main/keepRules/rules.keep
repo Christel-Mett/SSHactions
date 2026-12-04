@@ -10,3 +10,9 @@
 #-keepclassmembers class fqcn.of.javascript.interface.for.webview {
 #   public *;
 #}
+# SSH actions: Kotlin-Mehrdatei-Klassen (z. B. kotlin.collections.CollectionsKt__IterablesKt) erben
+# package-privat voneinander. R8 hat in Version 1.1 eine davon (CollectionsKt__MutableCollectionsJVMKt)
+# in ein anderes Paket verschoben -> IllegalAccessError beim Start. Mit festem Namen werden diese Klassen
+# nicht verschoben; Entfernen (wenn unbenutzt) und Optimieren bleiben erlaubt. Gilt für alle Bibliotheken
+# (kotlin, kotlinx, androidx). Prüfung: tools/check_dex_access.py
+-keepnames class **Kt__*

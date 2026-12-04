@@ -11,6 +11,7 @@ import de.mymadworld.sshactions.data.security.CryptoManager
 import de.mymadworld.sshactions.ui.settings.AppSettings
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import java.util.UUID
 
 /** Ergebnis eines Imports, für die Meldung am Ende. */
 data class ImportResult(
@@ -33,14 +34,17 @@ data class ImportResult(
  *  - Host gleich bei gleichem Namen, Adresse, Port und Benutzernamen. Nichts wird überschrieben,
  *    nur ein fehlendes Passwort, ein fehlender Host-Key bzw. ein fehlender Schlüssel wird ergänzt.
  *  - Gruppe gleich bei gleichem Namen.
- *  - action gleich bei gleichem Namen, Host, Befehl, Sperre, Zeitlimit und Häkchen „Laufzeit >3 min“; sie kommt zusätzlich
- *    in Gruppen der Sicherung, in denen sie noch nicht liegt.
+ *  - action gleich bei gleicher uuid (auch wenn sich Name, Befehl usw. inzwischen unterscheiden),
+ *    sonst bei gleichem Namen, Host, Befehl, Sperre, Zeitlimit und Häkchen „Laufzeit >3 min“ (die vorhandene
+ *    behält ihre uuid, die aus der Datei wird verworfen). Sie kommt zusätzlich in Gruppen der Sicherung,
+ *    in denen sie noch nicht liegt. Neu angelegte actions übernehmen die uuid aus der Datei, falls sie
+ *    in der App noch frei ist; ohne uuid (ältere Sicherungen) bekommen sie eine neue.
  *  Danach gilt die Reihenfolge der Sicherung (Hosts, Gruppen, actions ohne Gruppe, Inhalt jeder
  *  Gruppe); Einträge, die nur in der App stehen, folgen dahinter in ihrer bisherigen Reihenfolge.
  *  Die Einstellungen werden aus der Sicherung übernommen.
  *
  * replace = true („löschen und ersetzen“): Alles wird gelöscht, danach steht nur der Inhalt
- * der Sicherung in der App, mit ihren Reihenfolgen und Einstellungen.
+ * der Sicherung in der App, mit ihren Reihenfolgen, Einstellungen und uuids.
  * In beiden Fällen werden die Einstellungen erst nach geglückter Transaktion übernommen.
  *
  * Verglichen wird nur mit dem, was vor dem Import vorhanden war.
@@ -135,9 +139,14 @@ class BackupImporter(private val context: Context) {
                 }
 
                 // ---------- actions ----------
+                val actionsBefore = if (replace) emptyList() else actionDao.getAll()
+                // Vorhandene nach fester Kennung
+                val existingActionByUuid = actionsBefore.associateBy { it.uuid }
+                // Bereits vergebene Kennungen (vorhandene und in diesem Import neu angelegte)
+                val usedUuids = actionsBefore.mapTo(mutableSetOf()) { it.uuid }
                 // Vorhandene mit entschlüsseltem Befehl, zum Vergleich
-                val existingActionByKey = if (replace) emptyMap() else
-                    actionDao.getAll().mapNotNull { entity ->
+                val existingActionByKey =
+                    actionsBefore.mapNotNull { entity ->
                         val command = runCatching { CryptoManager.decrypt(entity.commandEncrypted) }
                             .getOrNull() ?: return@mapNotNull null
                         ActionKey(
@@ -148,11 +157,12 @@ class BackupImporter(private val context: Context) {
                 val actionIdMap = mutableMapOf<Long, Long>()
                 content.actions.sortedBy { it.sortOrder }.forEachIndexed { index, action ->
                     val hostId = action.hostId?.let { hostIdMap[it] }
-                    val match = existingActionByKey[
-                        ActionKey(
-                            action.label, hostId, action.command, action.locked, action.timeoutSeconds, action.longRunning
-                        )
-                    ]
+                    val match = action.uuid?.let { existingActionByUuid[it] }
+                        ?: existingActionByKey[
+                            ActionKey(
+                                action.label, hostId, action.command, action.locked, action.timeoutSeconds, action.longRunning
+                            )
+                        ]
                     if (match != null) {
                         actionIdMap[action.id] = match.id
                         existingActions++
@@ -165,8 +175,10 @@ class BackupImporter(private val context: Context) {
                                 locked = action.locked,
                                 longRunning = action.longRunning,
                                 sortOrder = if (replace) index else actionDao.nextSortOrder(),
-                                timeoutSeconds = action.timeoutSeconds
-                            )
+                                timeoutSeconds = action.timeoutSeconds,
+                                uuid = action.uuid?.takeIf { it !in usedUuids }
+                                    ?: UUID.randomUUID().toString()
+                            ).also { usedUuids += it.uuid }
                         )
                         addedActions++
                     }

@@ -69,6 +69,12 @@ class ActionViewModel(application: Application) : AndroidViewModel(application) 
             initialValue = null   // null = noch nicht geladen
         )
 
+    /**
+     * true, solange das action-Formular den Launcher um ein Widget bittet: Das Formular schließt
+     * dann bei ON_STOP nicht. MainActivity setzt bei ON_RESUME zurück.
+     */
+    var keepFormOpenOnStop = false
+
     // Beim Start die gemerkte Gruppe wieder aufklappen, wenn die App vor höchstens einer Minute verlassen wurde
     private val _expandedGroupId =
         MutableStateFlow(StartState.loadIfFresh(application)?.expandedGroupId)

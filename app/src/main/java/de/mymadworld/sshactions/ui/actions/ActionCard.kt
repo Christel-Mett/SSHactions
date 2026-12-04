@@ -227,5 +227,6 @@ private fun formatElapsed(millis: Long): String {
     val hours = total / 3600
     val minutes = (total % 3600) / 60
     val seconds = total % 60
-    return if (hours > 0) "%d:%02d:%02d".format(hours, minutes, seconds) else "%d:%02d".format(minutes, seconds)
+    // Wie der Chronometer im Widget: Minuten zweistellig (00:05), ab einer Stunde 1:00:05
+    return if (hours > 0) "%d:%02d:%02d".format(hours, minutes, seconds) else "%02d:%02d".format(minutes, seconds)
 }

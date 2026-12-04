@@ -28,6 +28,7 @@ import de.mymadworld.sshactions.data.model.ActionSummary
 import de.mymadworld.sshactions.ssh.ActionExecutor
 import de.mymadworld.sshactions.ssh.ActionStatus
 import de.mymadworld.sshactions.ui.AddButton
+import de.mymadworld.sshactions.ui.WidgetBatteryHint
 import de.mymadworld.sshactions.ui.AppHeader
 import de.mymadworld.sshactions.ui.MenuEntry
 import de.mymadworld.sshactions.ui.OverflowMenu
@@ -93,22 +94,26 @@ fun ActionListScreen(
 
     Scaffold(
         topBar = {
-            AppHeader(
-                subtitle = stringResource(R.string.actions_title),
-                arrowLeft = false,
-                arrowText = stringResource(R.string.actions_arrow_hosts),
-                onArrowClick = onShowHosts,
-                menu = {
-                    OverflowMenu(
-                        listOf(
-                            MenuEntry(stringResource(R.string.menu_settings), onOpenSettings),
-                            MenuEntry(stringResource(R.string.menu_backup), onOpenBackup),
-                            MenuEntry(stringResource(R.string.menu_help), onOpenHelp),
-                            MenuEntry(stringResource(R.string.menu_about), onOpenAbout)
+            Column {
+                AppHeader(
+                    subtitle = stringResource(R.string.actions_title),
+                    arrowLeft = false,
+                    arrowText = stringResource(R.string.actions_arrow_hosts),
+                    onArrowClick = onShowHosts,
+                    menu = {
+                        OverflowMenu(
+                            listOf(
+                                MenuEntry(stringResource(R.string.menu_settings), onOpenSettings),
+                                MenuEntry(stringResource(R.string.menu_backup), onOpenBackup),
+                                MenuEntry(stringResource(R.string.menu_help), onOpenHelp),
+                                MenuEntry(stringResource(R.string.menu_about), onOpenAbout)
+                            )
                         )
-                    )
-                }
-            )
+                    }
+                )
+                // Nur sichtbar, wenn die Akku-Einstellung vorhandene Widgets blockiert
+                WidgetBatteryHint()
+            }
         },
         floatingActionButton = {
             Column(

@@ -28,6 +28,56 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- Homescreen-Widget für eine action. Erscheint nicht in der Widget-Auswahl
+             (hide_from_picker), angelegt wird es nur über den Knopf im action-Formular. -->
+        <receiver
+            android:name=".widget.ActionWidgetReceiver"
+            android:exported="false"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/action_widget_info" />
+        </receiver>
+
+        <!-- Rückruf des Launchers nach dem Anlegen eines Widgets (nur über unseren PendingIntent) -->
+        <receiver
+            android:name=".widget.WidgetPinnedReceiver"
+            android:exported="false" />
+
+        <!-- Entsperren für gesperrte actions im Widget: durchsichtig, eigene Aufgabe (taskAffinity ""),
+             nicht in „Zuletzt“, damit die App nicht nach vorn kommt. configChanges: Beim Drehen nicht
+             neu erzeugen, sonst käme die Abfrage doppelt. -->
+        <activity
+            android:name=".widget.UnlockActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|uiMode|density"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity=""
+            android:theme="@style/Theme.SshActions.Transparent" />
+
+        <!-- Antippen eines Widgets: action ausführen (nur über unseren PendingIntent) -->
+        <receiver
+            android:name=".widget.WidgetTapReceiver"
+            android:exported="false" />
+
+        <!-- Rotes X im Widget: laufende action abbrechen (nur über unseren PendingIntent) -->
+        <receiver
+            android:name=".widget.WidgetCancelReceiver"
+            android:exported="false" />
+
+        <!-- Systemsprache geändert: Widgets neu zeichnen. Nicht exportiert: Android selbst darf
+             trotzdem zustellen, andere Apps nicht. -->
+        <receiver
+            android:name=".widget.LocaleChangedReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.LOCALE_CHANGED" />
+            </intent-filter>
+        </receiver>
     </application>
 
 </manifest>

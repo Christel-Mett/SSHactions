@@ -12,6 +12,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
+import java.util.UUID
 
 class ActionRepository(
     private val actionDao: ActionDao,
@@ -35,15 +36,21 @@ class ActionRepository(
         return withContext(Dispatchers.IO) { entity.toAction(groupIds) }
     }
 
-    /** Legt die Action neu an (id = 0, ans Ende der Liste) oder aktualisiert sie. */
+    /**
+     * Legt die Action neu an (id = 0, ans Ende der Liste, neue uuid) oder aktualisiert sie.
+     * Beim Aktualisieren bleibt die uuid aus der Datenbank, egal was in action.uuid steht.
+     */
     suspend fun saveAction(action: Action) {
-        val entity = withContext(Dispatchers.IO) { action.toEntity() }
         if (action.id == 0L) {
+            val entity = withContext(Dispatchers.IO) { action.toEntity(UUID.randomUUID().toString()) }
             actionDao.insertWithGroups(
                 entity.copy(sortOrder = actionDao.nextSortOrder()),
                 action.groupIds
             )
         } else {
+            // Gibt es die action nicht mehr (z. B. inzwischen gelöscht), wird nichts gespeichert
+            val uuid = actionDao.getUuid(action.id) ?: return
+            val entity = withContext(Dispatchers.IO) { action.toEntity(uuid) }
             actionDao.updateWithGroups(entity, action.groupIds)
         }
     }
@@ -117,10 +124,11 @@ class ActionRepository(
         groupIds = groupIds,
         sortOrder = sortOrder,
         timeoutSeconds = timeoutSeconds,
-        longRunning = longRunning
+        longRunning = longRunning,
+        uuid = uuid
     )
 
-    private fun Action.toEntity() = ActionEntity(
+    private fun Action.toEntity(uuid: String) = ActionEntity(
         id = id,
         label = label,
         hostId = hostId,
@@ -128,7 +136,8 @@ class ActionRepository(
         locked = locked,
         sortOrder = sortOrder,
         timeoutSeconds = timeoutSeconds,
-        longRunning = longRunning
+        longRunning = longRunning,
+        uuid = uuid
     )
 
     private fun GroupEntity.toGroup() = Group(

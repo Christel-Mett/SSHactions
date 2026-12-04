@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Rotes X (Abbrechen) im Widget, wie auf der ActionCard: 22dp, Strich 5dp, runde Enden.
+     Weiß nur als Platzhalter, die Farbe (error) kommt beim Zeichnen aus dem Farbprofil. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="22dp"
+    android:height="22dp"
+    android:viewportWidth="22"
+    android:viewportHeight="22">
+    <path
+        android:pathData="M2.5,2.5 L19.5,19.5 M19.5,2.5 L2.5,19.5"
+        android:strokeWidth="5"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round" />
+</vector>

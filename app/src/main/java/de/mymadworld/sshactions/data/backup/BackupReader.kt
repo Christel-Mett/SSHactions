@@ -8,6 +8,7 @@ import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
 import java.time.OffsetDateTime
+import java.util.UUID
 
 /** Ein Host aus der Sicherung. id gilt nur innerhalb der Datei. */
 data class BackupHost(
@@ -43,7 +44,9 @@ data class BackupAction(
     val sortOrder: Int,
     val timeoutSeconds: Int,
     /** Ab formatVersion 3, ältere Sicherungen: false. */
-    val longRunning: Boolean = false
+    val longRunning: Boolean = false,
+    /** Feste Kennung (ab formatVersion 4). null = fehlt, ungültig oder doppelt; der Import vergibt dann eine neue. */
+    val uuid: String? = null
 ) {
     // Verhindert, dass der Befehl versehentlich im Log landet.
     override fun toString() = "BackupAction(id=$id, label=$label, command=***)"
@@ -181,9 +184,17 @@ class BackupReader(private val context: Context) {
                     locked = json.optBoolean("locked", false),
                     sortOrder = json.optInt("sortOrder", 0),
                     timeoutSeconds = json.optInt("timeoutSeconds", 15).coerceIn(1, 3600),
-                    longRunning = json.optBoolean("longRunning", false)
+                    longRunning = json.optBoolean("longRunning", false),
+                    uuid = json.optStringOrNull("uuid")?.let { normalizedUuid(it) }
                 )
             }
+                // Eine uuid, die in der Datei mehrfach vorkommt, gilt nur für die erste action
+                .let { list ->
+                    val seen = mutableSetOf<String>()
+                    list.map { action ->
+                        if (action.uuid != null && !seen.add(action.uuid)) action.copy(uuid = null) else action
+                    }
+                }
             val actionIds = actions.map { it.id }.toSet()
             val groupIds = groups.map { it.id }.toSet()
             val members = data.optJSONArray("members")?.objects().orEmpty().map { json ->
@@ -215,6 +226,11 @@ class BackupReader(private val context: Context) {
                 )
             )
         }.getOrElse { ReadResult.Invalid }
+
+    /** Gültige UUID in Standardschreibweise (klein, mit Bindestrichen), sonst null. */
+    private fun normalizedUuid(text: String): String? = runCatching {
+        UUID.fromString(text.trim()).toString().takeIf { it.equals(text.trim(), ignoreCase = true) }
+    }.getOrNull()
 
     private fun JSONArray.objects(): List<JSONObject> = (0 until length()).map { getJSONObject(it) }
 

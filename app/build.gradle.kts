@@ -58,6 +58,12 @@ aboutLibraries {
     }
 }
 
+// Room schreibt beim Bauen das Datenbank-Schema je Version als JSON nach app/schemas/
+// (wird mitgeführt, damit Migrationen nachvollziehbar und prüfbar sind)
+ksp {
+    arg("room.schemaLocation", "$projectDir/schemas")
+}
+
 // Name der erzeugten APK, z. B. SSHactions-1.0-release.apk
 base {
     archivesName = "SSHactions-${android.defaultConfig.versionName}"
@@ -94,4 +100,8 @@ dependencies {
     implementation(libs.jsch)
     // Ed25519 (Schlüssel erzeugen, anmelden, Host-Keys); JSch lädt es zur Laufzeit
     implementation(libs.bouncycastle)
+
+    // SSH actions: Homescreen-Widgets für einzelne actions
+    implementation(libs.androidx.glance.appwidget)
+    implementation(libs.androidx.work.runtime.ktx)
 }

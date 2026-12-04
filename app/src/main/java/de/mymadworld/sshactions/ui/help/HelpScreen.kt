@@ -55,6 +55,7 @@ private val sections = listOf(
     HelpSection(R.string.help_groups_title, R.string.help_groups_text),
     HelpSection(R.string.help_run_title, R.string.help_run_text),
     HelpSection(R.string.help_lock_title, R.string.help_lock_text),
+    HelpSection(R.string.help_widgets_title, R.string.help_widgets_text),
     HelpSection(R.string.help_hostkey_title, R.string.help_hostkey_text),
     HelpSection(R.string.help_backup_title, R.string.help_backup_text),
     HelpSection(R.string.help_settings_title, R.string.help_settings_text),

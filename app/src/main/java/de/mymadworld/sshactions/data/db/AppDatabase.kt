@@ -6,6 +6,7 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
+import java.util.UUID
 
 /**
  * Die Datenbank der App. Liegt als Datei "ssh_actions.db" im
@@ -18,8 +19,9 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         ActionEntity::class,
         GroupMemberEntity::class
     ],
-    version = 8,
-    exportSchema = false
+    version = 9,
+    // Schema-Dateien unter app/schemas/ (Speicherort in build.gradle.kts, ksp-Argument room.schemaLocation)
+    exportSchema = true
 )
 abstract class AppDatabase : RoomDatabase() {
 
@@ -185,6 +187,27 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
+        /**
+         * Version 8 auf 9: feste Kennung (uuid) je action, z. B. für Widgets und die Sicherung.
+         * Jede vorhandene action bekommt eine neue, zufällige uuid; danach ist sie eindeutig.
+         */
+        private val MIGRATION_8_9 = object : Migration(8, 9) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE `actions` ADD COLUMN `uuid` TEXT NOT NULL DEFAULT ''")
+                val ids = mutableListOf<Long>()
+                db.query("SELECT `id` FROM `actions`").use { cursor ->
+                    while (cursor.moveToNext()) ids += cursor.getLong(0)
+                }
+                ids.forEach { id ->
+                    db.execSQL(
+                        "UPDATE `actions` SET `uuid` = ? WHERE `id` = ?",
+                        arrayOf<Any>(UUID.randomUUID().toString(), id)
+                    )
+                }
+                db.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS `index_actions_uuid` ON `actions` (`uuid`)")
+            }
+        }
+
         /** Liefert immer dieselbe Datenbank-Instanz (wird beim ersten Mal erzeugt). */
         fun getInstance(context: Context): AppDatabase =
             instance ?: synchronized(this) {
@@ -194,7 +217,7 @@ abstract class AppDatabase : RoomDatabase() {
                     "ssh_actions.db"
                 ).addMigrations(
                     MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6,
-                    MIGRATION_6_7, MIGRATION_7_8
+                    MIGRATION_6_7, MIGRATION_7_8, MIGRATION_8_9
                 )
                     .build()
                     .also { instance = it }

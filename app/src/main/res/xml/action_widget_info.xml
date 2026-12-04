@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Widget für eine einzelne action: 4 × 1 Felder, nur in der Breite veränderbar.
+    minWidth/minHeight für Launcher vor Android 12 (4 Felder = 250dp, 1 Feld = 40dp),
+    minResizeWidth = 3 Felder. Kein regelmäßiges Aktualisieren (updatePeriodMillis = 0).
+    hide_from_picker: nicht in der Widget-Auswahl, nur über den Knopf im action-Formular.
+-->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/widget_description"
+    android:initialLayout="@layout/glance_default_loading_layout"
+    android:minWidth="250dp"
+    android:minHeight="40dp"
+    android:minResizeWidth="180dp"
+    android:resizeMode="horizontal"
+    android:targetCellWidth="4"
+    android:targetCellHeight="1"
+    android:updatePeriodMillis="0"
+    android:widgetCategory="home_screen"
+    android:widgetFeatures="hide_from_picker" />

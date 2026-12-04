@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Innere Fläche des Widgets (6dp im Rahmen, daher Ecken 14 − 6 = 8dp). Weiß nur als Platzhalter,
+     die Farbe kommt beim Zeichnen aus dem Farbprofil. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="#FFFFFFFF" />
+    <corners android:radius="8dp" />
+</shape>

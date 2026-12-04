@@ -23,11 +23,13 @@ data class Action(
     /** Maximale Laufzeit des Befehls in Sekunden. */
     val timeoutSeconds: Int = 15,
     /** Lange laufender Befehl: nur den Start prüfen, er läuft auf dem Host weiter. */
-    val longRunning: Boolean = false
+    val longRunning: Boolean = false,
+    /** Feste Kennung; leer = neue action (bekommt beim Speichern eine). */
+    val uuid: String = ""
 ) {
     // Verhindert, dass der Befehl versehentlich im Log landet.
     override fun toString(): String =
         "Action(id=$id, label=$label, hostId=$hostId, command=***, " +
                 "locked=$locked, groupIds=$groupIds, sortOrder=$sortOrder, " +
-                "timeoutSeconds=$timeoutSeconds, longRunning=$longRunning)"
+                "timeoutSeconds=$timeoutSeconds, longRunning=$longRunning, uuid=$uuid)"
 }

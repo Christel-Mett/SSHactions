@@ -24,16 +24,23 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.compose.ui.unit.dp
 import de.mymadworld.sshactions.data.model.Action
 import de.mymadworld.sshactions.ui.AppCheckbox
@@ -44,6 +51,7 @@ import de.mymadworld.sshactions.ui.theme.AppTheme
 import androidx.compose.ui.res.stringResource
 import de.mymadworld.sshactions.R
 import de.mymadworld.sshactions.ssh.SshRunner
+import de.mymadworld.sshactions.widget.WidgetPinning
 
 @Composable
 fun ActionFormScreen(
@@ -66,6 +74,8 @@ fun ActionFormScreen(
 
     // Bewusst nur remember: So landet der Befehl nicht im gespeicherten App-Zustand.
     var command by remember { mutableStateOf("") }
+    // Feste Kennung der gespeicherten action (für Widgets), null = neue action bzw. noch nicht geladen
+    var actionUuid by remember { mutableStateOf<String?>(null) }
 
     var isLoading by remember { mutableStateOf(actionId != null) }
     var isSaving by remember { mutableStateOf(false) }
@@ -82,6 +92,7 @@ fun ActionFormScreen(
 
         command = action.command
         sortOrder = action.sortOrder
+        actionUuid = action.uuid
         if (!fieldsLoaded) {
             label = action.label
             selectedHostId = action.hostId
@@ -95,6 +106,26 @@ fun ActionFormScreen(
             fieldsLoaded = true
         }
         isLoading = false
+    }
+
+    // ---------- Widgets ----------
+    val context = LocalContext.current
+    var pinSupported by remember { mutableStateOf(WidgetPinning.isSupported(context)) }
+    var widgetCount by remember { mutableStateOf<Int?>(null) }
+    // Neu zählen: nach dem Anlegen (Rückruf des Launchers) und bei jeder Rückkehr ins Formular
+    val widgetChanges by WidgetPinning.changes.collectAsState()
+    var resumeCount by remember { mutableIntStateOf(0) }
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    DisposableEffect(lifecycle) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) resumeCount++
+        }
+        lifecycle.addObserver(observer)
+        onDispose { lifecycle.removeObserver(observer) }
+    }
+    LaunchedEffect(actionUuid, widgetChanges, resumeCount) {
+        val uuid = actionUuid ?: return@LaunchedEffect
+        widgetCount = runCatching { WidgetPinning.countWidgets(context, uuid) }.getOrNull()
     }
 
     // Null bedeutet: Die Eingabe ist leer oder liegt außerhalb des erlaubten Bereichs.
@@ -124,7 +155,7 @@ fun ActionFormScreen(
                     longRunning = longRunning,
                     groupIds = selectedGroupIds,
                     sortOrder = sortOrder,
-                    timeoutSeconds = timeoutValue ?: 15
+                    timeoutSeconds = timeoutValue
                 ),
                 onDone
             )
@@ -222,6 +253,37 @@ fun ActionFormScreen(
                         AppCheckbox(checked = checked, onCheckedChange = { toggle() })
                         Text(group.label)
                     }
+                }
+            }
+
+            // Widget nur für gespeicherte actions; jedes Antippen bittet um ein neues Widget
+            val uuid = actionUuid
+            if (actionId != null && uuid != null) {
+                if (pinSupported) {
+                    OutlinedButton(
+                        onClick = {
+                            // Die Abfrage des Launchers soll das Formular nicht schließen (MainActivity)
+                            viewModel.keepFormOpenOnStop = true
+                            if (!WidgetPinning.requestPin(context, uuid)) {
+                                viewModel.keepFormOpenOnStop = false
+                                pinSupported = false
+                            }
+                        },
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text(stringResource(R.string.widget_add))
+                    }
+                    widgetCount?.let { count ->
+                        Text(
+                            text = pluralStringResource(R.plurals.widget_count, count, count),
+                            color = AppTheme.colors.textMuted
+                        )
+                    }
+                } else {
+                    Text(
+                        text = stringResource(R.string.widget_pin_unsupported),
+                        color = AppTheme.colors.textMuted
+                    )
                 }
             }
 

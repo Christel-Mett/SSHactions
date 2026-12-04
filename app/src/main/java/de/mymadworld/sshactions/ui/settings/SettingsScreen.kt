@@ -29,6 +29,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import de.mymadworld.sshactions.ui.WidgetBatteryHint
 import de.mymadworld.sshactions.ui.AppHeader
 import de.mymadworld.sshactions.ui.theme.AppTheme
 import de.mymadworld.sshactions.ui.theme.ColorProfile
@@ -61,6 +62,9 @@ fun SettingsScreen(
                 .verticalScroll(rememberScrollState())
                 .padding(top = 12.dp, bottom = 24.dp)
         ) {
+            // Nur sichtbar, wenn die Akku-Einstellung vorhandene Widgets blockiert
+            WidgetBatteryHint()
+
             Text(
                 text = stringResource(R.string.settings_language),
                 color = AppTheme.colors.textDark,

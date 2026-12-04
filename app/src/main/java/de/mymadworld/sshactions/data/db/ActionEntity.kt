@@ -21,7 +21,10 @@ import androidx.room.PrimaryKey
             onDelete = ForeignKey.SET_NULL
         )
     ],
-    indices = [Index("hostId")]
+    indices = [
+        Index("hostId"),
+        Index(value = ["uuid"], unique = true)
+    ]
 )
 data class ActionEntity(
     @PrimaryKey(autoGenerate = true)
@@ -49,5 +52,11 @@ data class ActionEntity(
      * true = lange laufender Befehl: abgekoppelt starten, nur 5 s auf einen Fehler warten,
      * dann OK; der Befehl läuft auf dem Host weiter (siehe SshRunner).
      */
-    val longRunning: Boolean = false
+    val longRunning: Boolean = false,
+
+    /**
+     * Feste, eindeutige Kennung (UUID als Text). Ändert sich nie, auch nicht beim Bearbeiten
+     * oder beim Import; Widgets merken sich nur diese, nicht die id.
+     */
+    val uuid: String
 )

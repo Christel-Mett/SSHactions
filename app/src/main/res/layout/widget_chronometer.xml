@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hinweiszeile „Läuft … 00:05“ im Widget. Ein Chronometer zählt selbst (im Launcher), das Widget
+     wird dafür nicht jede Sekunde neu gezeichnet. Farbe und Text setzt ActionWidget.
+     Volle Breite: Der Text ist zuerst nur „00:00“ (setBase vor setFormat) und wird dann länger; mit
+     wrap_content blieb die Breite der kurzen Fassung, und die Zeit wurde abgeschnitten. -->
+<Chronometer xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_chronometer"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:maxLines="1"
+    android:singleLine="true"
+    android:textSize="13sp" />

@@ -23,6 +23,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 
 /** Zustand einer Action für die Anzeige in ihrer Karte. Kein Eintrag = nichts anzeigen. */
 sealed interface ActionStatus {
@@ -98,20 +99,35 @@ object ActionExecutor {
     }
 
     fun run(context: Context, action: ActionSummary) {
+        start(context, action, fromWidget = false)
+    }
+
+    /**
+     * Start aus einem Widget: dieselbe Ausführung wie in der App (Timeout, Host-Key-Prüfung, Meldungen),
+     * aber Toasts nur bei Fehlern, auch bei Verbindungsabriss. Wartet bis zum Ende.
+     * Läuft die action schon, passiert nichts. Aufruf von jedem Thread aus.
+     */
+    suspend fun runFromWidget(context: Context, action: ActionSummary) {
+        val job = withContext(Dispatchers.Main.immediate) { start(context, action, fromWidget = true) }
+        job?.join()
+    }
+
+    /** Startet die action; liefert den Ablauf, null = läuft schon. Nur auf dem Hauptthread. */
+    private fun start(context: Context, action: ActionSummary, fromWidget: Boolean): Job? {
         val app = context.applicationContext as Application
 
         if (_status.value[action.id] is ActionStatus.Running) {
-            showToast(app, app.getString(R.string.toast_already_running, action.label))
-            return
+            if (!fromWidget) showToast(app, app.getString(R.string.toast_already_running, action.label))
+            return null
         }
 
         cancelTimer(action.id)
         setStatus(action.id, ActionStatus.Running(SystemClock.elapsedRealtime()))
-        showToast(app, app.getString(R.string.toast_running, action.label))
+        if (!fromWidget) showToast(app, app.getString(R.string.toast_running, action.label))
 
         val handle = CancelHandle()
         cancelHandles[action.id] = handle
-        scope.launch {
+        return scope.launch {
             val result = try {
                 execute(app, action.id, handle)
             } catch (e: CancellationException) {
@@ -125,7 +141,7 @@ object ActionExecutor {
 
             when (result) {
                 SshResult.Success -> {
-                    showToast(app, app.getString(R.string.toast_ok, action.label))
+                    if (!fromWidget) showToast(app, app.getString(R.string.toast_ok, action.label))
                     showResult(action.id, ActionStatus.Success)
                 }
                 is SshResult.Failure -> {
@@ -133,8 +149,12 @@ object ActionExecutor {
                     showResult(action.id, ActionStatus.Failed(result.reason))
                 }
                 // Rot in der Karte, aber kein Toast: Der Befehl läuft auf dem Host meist weiter,
-                // und ein Abriss im Hintergrund (Display aus, App eingefroren) ist normal
-                is SshResult.Disconnected -> showResult(action.id, ActionStatus.Failed(result.reason))
+                // und ein Abriss im Hintergrund (Display aus, App eingefroren) ist normal.
+                // Start aus dem Widget: doch ein Toast, dort ist für die Meldung zu wenig Platz.
+                is SshResult.Disconnected -> {
+                    if (fromWidget) showToast(app, app.getString(R.string.toast_failed, action.label, result.reason))
+                    showResult(action.id, ActionStatus.Failed(result.reason))
+                }
                 // Selbst ausgelöst: neutral, ohne Toast (die App ist ja offen)
                 SshResult.Cancelled ->
                     showResult(action.id, ActionStatus.Notice(app.getString(R.string.action_cancelled)))
@@ -142,7 +162,9 @@ object ActionExecutor {
                     showResult(action.id, ActionStatus.Notice(app.getString(R.string.action_cancel_unsupported)))
                 // Kein Fehler: Die App hat nur aufgehört zu warten
                 SshResult.LongRunning -> {
-                    showToast(app, app.getString(R.string.ssh_long_running_toast, action.label, SshRunner.MAX_WAIT_MINUTES))
+                    if (!fromWidget) {
+                        showToast(app, app.getString(R.string.ssh_long_running_toast, action.label, SshRunner.MAX_WAIT_MINUTES))
+                    }
                     showResult(action.id, ActionStatus.Notice(app.getString(R.string.ssh_long_running, SshRunner.MAX_WAIT_MINUTES)))
                 }
                 // Kommt hier nicht an (execute fragt nach), zur Sicherheit als Fehler

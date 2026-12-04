@@ -2,4 +2,15 @@
 <resources>
 
     <style name="Theme.SshActions" parent="android:Theme.Material.Light.NoActionBar" />
+
+    <!-- Durchsichtig, ohne Animation: Entsperren für gesperrte actions im Widget (UnlockActivity) -->
+    <style name="Theme.SshActions.Transparent" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="android:windowAnimationStyle">@null</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
 </resources>

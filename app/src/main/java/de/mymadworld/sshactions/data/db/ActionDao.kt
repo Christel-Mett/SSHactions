@@ -31,6 +31,18 @@ interface ActionDao {
     @Query("SELECT * FROM actions WHERE id = :id")
     suspend fun getAction(id: Long): ActionEntity?
 
+    /** action über ihre feste Kennung, z. B. für ein Widget. null = gibt es nicht (mehr). */
+    @Query("SELECT * FROM actions WHERE uuid = :uuid")
+    suspend fun getByUuid(uuid: String): ActionEntity?
+
+    /** Wie getByUuid, meldet aber jede Änderung (für die Widgets). */
+    @Query("SELECT * FROM actions WHERE uuid = :uuid")
+    fun observeByUuid(uuid: String): Flow<ActionEntity?>
+
+    /** Feste Kennung einer action, null = gibt es nicht. */
+    @Query("SELECT uuid FROM actions WHERE id = :id")
+    suspend fun getUuid(id: Long): String?
+
     /** Die IDs aller Gruppen, in denen eine Action liegt. */
     @Query("SELECT groupId FROM action_group_members WHERE actionId = :actionId")
     suspend fun getGroupIds(actionId: Long): List<Long>
