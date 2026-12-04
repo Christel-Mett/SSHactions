@@ -4,13 +4,15 @@ Android-App, die per Fingertipp Befehle über SSH auf eigenen Servern ausführt.
 Entscheidungen und Regeln des Projekts. Sprache der Doku: Deutsch; Oberfläche der App: Englisch (Standard) und Deutsch.
 
 ## Regeln für Änderungen
-- Room: Datenbank ist aktuell Version 8 (Migrationen 1→2 bis 7→8 vorhanden). Jede Schemaänderung bekommt
-  eine neue Version mit Migration, die nächste ist 9. Nie destruktive Migration – in der App sind echte Daten.
+- Room: Datenbank ist aktuell Version 9 (Migrationen 1→2 bis 8→9 vorhanden). Jede Schemaänderung bekommt
+  eine neue Version mit Migration, die nächste ist 10. Nie destruktive Migration – in der App sind echte Daten.
+  Room schreibt beim Bauen das Schema je Version nach app/schemas/ (exportSchema = true, KSP-Argument
+  room.schemaLocation in app/build.gradle.kts; vorhanden ab Version 8). Die neue JSON-Datei immer mitcommitten.
 - Passwörter und Befehle nie ins Log schreiben.
 - Export-Format muss bei späteren Datenbankänderungen erweitert werden.
 - Diese Datei enthält Versionsnummern (AGP, Kotlin, Room, KSP, Bibliotheken, Datenbank- und Sicherungsformat-Version).
-  Bei jedem Update bzw. jeder Änderung die Angaben hier mitändern. Bei JSch oder Bouncy Castle auch die Lizenztexte
-  unter app/config/licenses/ prüfen.
+  Bei jedem Update bzw. jeder Änderung die Angaben hier mitändern. Bei JSch, Bouncy Castle oder Glance auch die
+  Lizenztexte unter app/config/licenses/ prüfen.
 
 ## Projekt
 - Paket (namespace) de.mymadworld.sshactions, Kotlin + Jetpack Compose, minSdk 29.
@@ -36,8 +38,15 @@ Entscheidungen und Regeln des Projekts. Sprache der Doku: Deutsch; Oberfläche d
 - Vor jeder neuen Release-Version versionCode in app/build.gradle.kts erhöhen und versionName anpassen.
 - R8 im Release aktiv und getestet (Import/Export, SSH mit Passwort und Schlüssel, Host-Key, Sperre). Bewusst
   eingeschränkt: optimization { enable = true; packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**") }.
-  JSch und Bouncy Castle (laden Klassen zur Laufzeit) sowie der App-Code werden nicht optimiert, daher keine eigenen
-  Keep-Regeln nötig. Nicht ausweiten ohne Rücksprache.
+  JSch und Bouncy Castle (laden Klassen zur Laufzeit) sowie der App-Code werden nicht optimiert, daher für sie keine
+  eigenen Keep-Regeln nötig. Nicht ausweiten ohne Rücksprache.
+  Eine Keep-Regel in app/src/main/keepRules/rules.keep: -keepnames class **Kt__* (Kotlin-Mehrdatei-Klassen erben
+  package-privat voneinander; R8 hatte in 1.1 eine davon in ein anderes Paket verschoben → IllegalAccessError beim Start).
+- Vor jedem signierten Release-Build: unsignierte Release-APK bauen (Build Variants: release, Build → Generate App
+  Bundles or APKs → Generate APKs) und prüfen:
+  python3 tools/check_dex_access.py app/build/outputs/apk/release/SSHactions-<versionName>-release-unsigned.apk
+  Meldet Klassen, deren Oberklasse/Interface package-privat in einem anderen Paket liegt (IllegalAccessError zur
+  Laufzeit). Nur Python-Standardbibliothek, kein Android SDK nötig. Danach Build Variants wieder auf debug.
 - Baseline Profile verworfen: Ruckeln trat nur einmal in der Debug-Version auf, Release läuft flüssig, Compose bringt
   eigene Profile mit, möglicher Ärger mit reproduzierbaren Builds bei F-Droid. Notlösung bei Ruckeln:
   adb shell cmd package compile -m speed-profile -f de.mymadworld.sshactions
@@ -53,23 +62,28 @@ Entscheidungen und Regeln des Projekts. Sprache der Doku: Deutsch; Oberfläche d
   PuTTY (Ed25519, ECDSA, RSA), ggf. Passphrase einmalig; danach ohne Passphrase gespeichert, Kommentar bleibt.
 - Room 2.8.5 (KSP 2.3.12). lifecycle-viewmodel-compose 2.11.0, navigation-compose 2.10.2.
 - biometric 1.1.0, fragment 1.9.1 (bewusst festgelegt, sonst kommt eine alte Fragment-Version mit).
+- Widgets: Glance (androidx.glance:glance-appwidget) 1.2.0, WorkManager (androidx.work:work-runtime-ktx) 2.12.0
+  (ausdrücklich eingetragen, Glance bringt sonst 2.7.1 mit). Glance bringt u. a. datastore 1.0.0, core-remoteviews 1.1.0
+  und glance-appwidget-external-protobuf (BSD-3-Clause) mit.
 - Verschlüsselung: eigener CryptoManager mit Android Keystore, AES-256-GCM (Passwort und Befehl).
 - Keine material-icons-Abhängigkeit; Pfeile, Plus, X und Haken werden per Canvas gezeichnet.
 - SSH: JSch-Fork com.github.mwiede:jsch 2.28.7. Dazu Bouncy Castle org.bouncycastle:bcprov-jdk18on 1.86
   (Bouncy Castle Licence = MIT), weil JSch Ed25519 auf Android nur damit kann (sein Java-15-Teil wird auf Android
   nicht genutzt); JSch lädt die Klassen zur Laufzeit (com.jcraft.jsch.bc.*).
-- Sicherung (data/backup): Format in BackupExporter (format "sshactions-backup", formatVersion 3; Kopf mit encrypted,
+- Sicherung (data/backup): Format in BackupExporter (format "sshactions-backup", formatVersion 4; Kopf mit encrypted,
   createdAt, appVersion; data mit settings, hosts, groups, actions, members; ids gelten nur innerhalb der Datei).
   Verschlüsselt (BackupCrypto): PBKDF2WithHmacSHA256, 600.000 Iterationen, Salt 16 Byte, AES-256-GCM, IV 12 Byte,
   Kopf als AAD in der Prüfsumme. Passwörter nur in verschlüsselten Sicherungen; Export-Passwort mindestens 8 Zeichen.
   Neue Datenbankfelder gehören ins Format; bei Änderungen am Aufbau formatVersion erhöhen, ältere Versionen weiter lesen.
   Version 1 = ohne Schlüssel; Version 2 = publicKey immer, privateKey nur in verschlüsselten Sicherungen;
-  Version 3 = actions mit longRunning (timeoutSeconds ist seitdem der Verbindungs-Timeout). Beim Hinzufügen
-  füllt ein Import auch einen fehlenden Schlüssel; Hinweis am Ende getrennt für fehlende Passwörter und Schlüssel.
+  Version 3 = actions mit longRunning (timeoutSeconds ist seitdem der Verbindungs-Timeout);
+  Version 4 = actions mit uuid (feste Kennung, bleibt beim Import erhalten; fehlt, ungültig oder in der Datei doppelt
+  → neue uuid). Beim Hinzufügen füllt ein Import auch einen fehlenden Schlüssel; Hinweis am Ende getrennt für fehlende Passwörter und Schlüssel.
 - Einstellungen in der Sicherung über AppSettings.backupValues()/restore(); neue Einstellung (z. B. Sprache) dort ergänzen.
 - Autofill: Passwortfelder per contentType gekennzeichnet (Export NewPassword, Import Password). Vorschlag des
   Passwort-Managers funktioniert; eine Speichern-Abfrage nach dem Export erscheint nicht (vermutlich FLAG_SECURE), akzeptiert.
-- Lizenz der App: GPL-3.0-or-later. Alle Abhängigkeiten sind vereinbar (Apache-2.0; JSch: BSD und ISC; Bouncy Castle: MIT).
+- Lizenz der App: GPL-3.0-or-later. Alle Abhängigkeiten sind vereinbar (Apache-2.0; JSch: BSD und ISC; Bouncy Castle: MIT;
+  protobuf in Glance: BSD-3-Clause).
   Neue Bibliotheken vorher auf GPL-3-Verträglichkeit prüfen.
 - AboutLibraries 15.3.0 nur als Gradle-Plugin (com.mikepenz.aboutlibraries.plugin.android): erzeugt beim Bauen
   res/raw/aboutlibraries.json. Keine AboutLibraries-Bibliothek in der App, Anzeige selbst gebaut (org.json).
@@ -78,8 +92,11 @@ Entscheidungen und Regeln des Projekts. Sprache der Doku: Deutsch; Oberfläche d
   (configPath = file("config"), relativ zum Modul), je Datei hash/name/url/content; hash = Lizenzschlüssel aus der
   erzeugten aboutlibraries.json. Texte unverändert aus den Quellen: Apache-2.0 von spdx.org; JSch 2.28.7 aus
   github.com/mwiede/jsch (Tag jsch-2.28.7): ISC = LICENSE.jBCrypt.txt, BSD = LICENSE.txt und LICENSE.JZlib.txt;
-  Bouncy Castle 1.86 aus github.com/bcgit/bc-java (Tag r1rv86) LICENSE.md. Bei Versionswechsel Texte prüfen.
-- Manifest: INTERNET und POST_NOTIFICATIONS.
+  Bouncy Castle 1.86 aus github.com/bcgit/bc-java (Tag r1rv86) LICENSE.md; BSD-3-Clause = LICENSE.txt aus
+  glance-appwidget-external-protobuf-1.2.0.jar (META-INF/androidx/glance/glance-appwidget-external-protobuf/).
+  Bei Versionswechsel Texte prüfen.
+- Manifest: INTERNET und POST_NOTIFICATIONS. Über Bibliotheken kommen dazu: USE_BIOMETRIC/USE_FINGERPRINT (biometric),
+  WAKE_LOCK, ACCESS_NETWORK_STATE, RECEIVE_BOOT_COMPLETED, FOREGROUND_SERVICE (WorkManager); im README unter Permissions.
 - "action" wird in der ganzen App klein geschrieben (Markenzeichen, wie im App-Namen "SSH actions").
 - Alle Texte in strings.xml, keine Texte fest im Code: res/values = Englisch (Standard), res/values-de = Deutsch.
   Neue Texte immer in BEIDEN Dateien (gleiche ID). app_name sowie "Deutsch"/"English" nur in values (translatable="false").
@@ -95,13 +112,14 @@ Entscheidungen und Regeln des Projekts. Sprache der Doku: Deutsch; Oberfläche d
 - Sprachauswahl (ui/settings/AppLanguage, AppSettings): Systemsprache / Deutsch / English, gespeichert als "system"/"de"/"en"
   (SharedPreferences "app", Schlüssel "language", auch in der Sicherung). Ab Android 13 über LocaleManager
   (res/xml/locales_config.xml, im Manifest localeConfig; auch in den Android-Einstellungen der App änderbar, beim Start
-  von dort gelesen). Bis Android 12 eigene Lösung: AppSettings.wrapLanguage in attachBaseContext von MainActivity und
+  von dort gelesen). Bis Android 12 eigene Lösung: AppSettings.wrapLanguage in attachBaseContext von MainActivity, UnlockActivity und
   SshActionsApp (Application, im Manifest), Wechsel per recreate(). Keine AppCompat-Bibliothek
   (androidx.appcompat kommt transitiv über biometric mit, wir nutzen es selbst nicht).
 - Systemschrift, keine eigene Schrift. Kein Dunkelmodus. Keine automatischen Android-Systemfarben (Material You);
   eigene, wählbare Farbprofile sind ausdrücklich gewünscht.
 - Android-Navigationsleiste unten bleibt hell.
-- Rückmeldung im Hintergrund per Toast, keine Benachrichtigungen. Homescreen-Widget zurückgestellt.
+- Rückmeldung im Hintergrund per Toast, keine Benachrichtigungen (einzige Ausnahme: Widget-Ausführung auf
+  Android 10/11, siehe Widgets).
 
 ## Design
 - Farben nie fest im Code, nur über Rollen: AppTheme.colors.background, frame, surface, headerText, accent, saveButton,
@@ -189,12 +207,13 @@ Entscheidungen und Regeln des Projekts. Sprache der Doku: Deutsch; Oberfläche d
   Export: verschlüsselt (vorausgewählt) oder unverschlüsselt, Dateiname sshactions-JJJJ-MM-TT_HHMM.json.
   Import: lesen und prüfen (BackupReader), ggf. Passwort, dann Übersicht. „Vorhandene behalten und hinzufügen“
   (vorausgewählt): keine Doppelten (Regeln in BackupImporter: Host = Name/Adresse/Port/Benutzer, nur Lücken füllen;
-  Gruppe = Name; action = Name/Host/Befehl/Sperre/Zeitlimit/Häkchen langer Befehl), Reihenfolge und Einstellungen der Sicherung, nur in der App
+  Gruppe = Name; action = gleiche uuid (auch bei anderem Inhalt; vorhandene bleibt), sonst Name/Host/Befehl/Sperre/
+  Zeitlimit/Häkchen langer Befehl (vorhandene behält ihre uuid, die aus der Datei wird verworfen)), Reihenfolge und Einstellungen der Sicherung, nur in der App
   Vorhandenes dahinter. „Vorhandene löschen und ersetzen“ mit zweiter Rückfrage. Alles in einer Transaktion,
   Einstellungen danach. Passwortfelder werden nach Export/Import geleert.
 - Seite „Hilfe“ (ui/help/HelpScreen, Route "help", Kopf "Hilfe"): gleitet wie die Einstellungen über die actions-Seite.
-  Zwölf aufklappbare Karten (Pfeil wie bei Gruppen), immer nur eine offen; beim Aufklappen wird die Überschrift ins Bild
-  gescrollt.
+  Dreizehn aufklappbare Karten, darunter „Widgets“ (Pfeil wie bei Gruppen), immer nur eine offen; beim Aufklappen
+  wird die Überschrift ins Bild gescrollt.
 - Seite „Über“ (ui/about/AboutScreen, Route "about", Kopf "Über"): gleitet wie die Einstellungen über die actions-Seite.
   App-Symbol, Version (aus versionName, nicht fest), Kurzbeschreibung, Autor, Kontakt, Lizenz, Datenschutz, Danksagung,
   Eintrag „Open-Source-Lizenzen“. Adressen nur in ui/about/AppLinks: REPO_URL = https://github.com/Christel-Mett/SSHactions
@@ -216,7 +235,7 @@ Entscheidungen und Regeln des Projekts. Sprache der Doku: Deutsch; Oberfläche d
 ## SSH-Ausführung
 - runAction (MainActivity) prüft Host und Sperre → ActionExecutor.run → SshRunner.run.
 - ActionExecutor lebt unabhängig von den Bildschirmen; Zustand in ActionExecutor.status (Running, Success, Failed(reason)).
-- Hinweiszeile: "Läuft … m:ss" mit Timer (textMuted), "OK" (success), "Fehler: Grund" (error), Hinweis neutral
+- Hinweiszeile: "Läuft … mm:ss" (ab 1 Stunde h:mm:ss, wie der Chronometer im Widget) mit Timer (textMuted), "OK" (success), "Fehler: Grund" (error), Hinweis neutral
   (textDark, ActionStatus.Notice); Ergebnis 15 s sichtbar; keine Zeilengrenze, die Karte wächst, solange die Meldung
   zu sehen ist. Sonst "Kein Host" (rot) bzw. "Gesperrt". Antippen während "Läuft" bewirkt nichts.
 - Abbrechen: Solange „Läuft …“ zu sehen ist, steht rechts auf der ActionCard ein rotes X (error, 48 dp). Tipp →
@@ -261,10 +280,61 @@ Entscheidungen und Regeln des Projekts. Sprache der Doku: Deutsch; Oberfläche d
 - action ausführen und bearbeiten wirken von der Startseite aus genauso wie bisher in der Gruppenseite.
 - Gruppen aufklappen/anlegen/umbenennen: keine Sperre. Gruppe löschen mit "actions mitlöschen": Fingerabdruck oder PIN.
 - Export/Import öffnen: Fingerabdruck oder PIN (einmal beim Öffnen).
+- Gesperrte action im Widget: bei JEDEM Antippen Fingerabdruck oder PIN (UnlockActivity). Abbrechen (rotes X) im
+  Widget ohne Entsperren.
 - Die Entsperrabfrage nennt im Untertitel den Zweck (requestUnlock mit reason).
 - Screenshot-Schutz (FLAG_SECURE) über ui/SecureScreen auf host/new, host/edit und backup (Export/Import),
   denn nur dort sind Zugangsdaten sichtbar.
 - host/edit: bei ON_STOP zurück zur Liste. action/edit: bei ON_STOP Formular schließen, kein FLAG_SECURE.
+
+## Widgets
+- Eine action (nie eine Gruppe) als Homescreen-Widget (Paket widget, Glance). Nicht in der Widget-Auswahl
+  (widgetFeatures="hide_from_picker"), keine Konfigurations-Activity; res/xml/action_widget_info.xml: 4×1
+  (targetCell, minWidth 250dp/minHeight 40dp), nur waagerecht veränderbar (minResizeWidth 180dp), updatePeriodMillis 0.
+- Anlegen (WidgetPinning): Knopf „Als Widget auf den Startbildschirm“ im action-Formular, nur bei gespeicherten
+  actions. requestPinAppWidget mit PendingIntent (FLAG_MUTABLE, eigene Daten-URI je uuid) → WidgetPinnedReceiver
+  speichert die uuid im Glance-Zustand des Widgets (PreferencesGlanceStateDefinition, Schlüssel action_uuid).
+  Jeder Tipp = neues Widget. Zähler im Formular (getGlanceIds + gespeicherte uuid), neu bei ON_RESUME und nach dem
+  Rückruf. Kann der Launcher nicht anpinnen: Hinweis statt Knopf. ActionViewModel.keepFormOpenOnStop: Formular
+  bleibt während der Launcher-Abfrage offen, MainActivity setzt bei ON_RESUME zurück.
+- Feste Kennung: actions.uuid (TEXT, eindeutiger Index, DB-Version 9), ändert sich nie (Repository übernimmt beim
+  Speichern immer die uuid aus der Datenbank), auch nicht beim Import. Widgets speichern nur die uuid, nie die id.
+- Aussehen (ActionWidget) wie die ActionCard: Rahmen 6dp und Ecken über eingefärbte Form-Drawables (widget_frame,
+  widget_surface; auch vor Android 12 rund), grüner Knopf 40dp, Name 18sp, Hinweiszeile 13sp („Gesperrt“, rot
+  „Kein Host“). Farben aus dem Farbprofil. Gelöscht: grau „action wurde gelöscht“, Antippen tut nichts.
+  Daten über ActionDao.observeByUuid (Room-Flow). Über das Widget öffnet sich nie ein Formular.
+- Sprache (WidgetTexts): Texte immer aus einem Kontext mit der in der App gewählten Sprache; „Systemsprache“
+  frisch vom System (ab Android 13 LocaleManager.systemLocales), nie Locale.getDefault().
+- Neu zeichnen (WidgetUpdater, gestartet in SshActionsApp): Room-InvalidationTracker auf „actions“ (Bearbeiten,
+  Löschen, Gruppe/Host löschen, Import), Farbprofil- und Sprachwechsel, LocaleChangedReceiver
+  (LOCALE_CHANGED im Manifest, nicht exportiert). 300 ms gebündelt, nur wenn Widgets vorhanden. Kein Zeitgeber.
+- Ausführen: Antippen → WidgetTapReceiver (nicht exportiert, sofort fertig – Android stellt Broadcasts nacheinander
+  zu, ein wartender Receiver hielte weitere Tipps auf) → Eilauftrag (WorkManager, setExpedited mit
+  DROP_WORK_REQUEST) → RunActionWorker → ActionExecutor.runFromWidget (gleicher Weg wie in der App; Toasts nur bei
+  Fehlern, auch bei Verbindungsabriss). Der Worker hält die App wach, bis das Ergebnis wieder ausgeblendet ist.
+  Je action höchstens ein Auftrag (WidgetRun.active), weitere Tipps werden verworfen; verschiedene actions laufen
+  gleichzeitig. Ohne Host: kein Antippen.
+- Nie verspätet ausführen (Licht, Türschloss): Auftrag trägt elapsedRealtime des Antippens und
+  Settings.Global.BOOT_COUNT. Startet er später als 10 s (WidgetRun.START_DEADLINE_MS) oder nach einem Neustart:
+  nicht ausführen, Toast „Konnte nicht gestartet werden …“. runAttemptCount > 0: nie wiederholen. Einfacher Wächter
+  (10,5 s) als Zusatz; nur einer meldet (claimStart/giveUp). Android beendet den Auftrag (~10 min): Widget neutral
+  zurück in den Normalzustand (WidgetStatus.stopFollowing), kein Rot.
+- Akku: ActivityManager.isBackgroundRestricted oder Standby-Gruppe ≥ RARE → nicht starten, Toast „Akku-Einstellung
+  blockiert das Widget …“ (bei gesperrten vor der Abfrage). In der App WidgetBatteryHint (unter dem Kopf der
+  Startseite und oben in den Einstellungen, nur mit Widgets) mit Knopf zur App-Info. Kein
+  REQUEST_IGNORE_BATTERY_OPTIMIZATIONS. Apps mit Widget stehen laut AOSP mindestens in der Standby-Gruppe ACTIVE.
+- Android 10/11: Eilaufträge laufen dort als Vordergrunddienst mit kurzer Benachrichtigung (Kanal widget_run).
+- Status (WidgetStatus): spiegelt ActionExecutor.status, auch bei Start in der App; Ergebnis 3 s (App-Karte 15 s).
+  „Läuft … mm:ss“ als Chronometer (res/layout/widget_chronometer.xml über AndroidRemoteViews, Basis = startedAt);
+  volle Breite (match_parent, Textspalte defaultWeight), sonst wird die Zeit abgeschnitten.
+- Gesperrt: UnlockActivity (durchsichtig, taskAffinity "", excludeFromRecents, configChanges) mit requestUnlock;
+  Abbruch = nichts. Erfolg → WidgetRun.startUnlocked (Auftrag mit KEY_UNLOCKED; der Worker führt gesperrte actions
+  nur damit aus). Die App kommt dabei nicht nach vorn.
+- Abbrechen: rotes X rechts nur während „Läuft …“ (widget_cancel.xml, error), WidgetCancelReceiver →
+  ActionExecutor.cancel, ohne Rückfrage, startet nie etwas. Während das Ergebnis 3 s steht, bleibt die X-Fläche
+  ohne Wirkung (Schutz vor Doppeltipp).
+- Neuer Host-Key: aus dem Widget nie bestätigt (App nicht sichtbar) → Fehler, action einmal in der App ausführen.
+- Debug- und Release-Version haben eigene Paketkennungen und damit eigene Widgets und Datenbanken.
 
 ## Löschen
 - Gruppe löschen: Rückfrage bei vorhandenen actions, Voreinstellung "Behalten" (actions ohne andere Gruppe landen direkt

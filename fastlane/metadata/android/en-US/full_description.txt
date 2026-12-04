@@ -10,6 +10,7 @@
 <li>Long-running commands without time limit; the command keeps running on the host if the connection drops</li>
 <li>Stop a running action</li>
 <li>Optional lock per action: run only after unlocking with fingerprint or PIN; editing hosts and actions always requires unlocking</li>
+<li>Home screen widgets for single actions: a tap runs the action, with timer and result; locked actions ask for fingerprint or PIN every time</li>
 <li>A short pop-up message when an action finishes while the app is in the background</li>
 <li>Backup: export and import of all data, optionally encrypted with a password</li>
 <li>Color profiles; English and German</li>

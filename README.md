@@ -30,6 +30,8 @@ runs the command and shows whether it succeeded.
 - A running action can be stopped.
 - Optional lock per action: run only after unlocking with fingerprint or PIN.
   Editing hosts and actions always requires unlocking.
+- Home screen widgets for single actions: a tap runs the action, with timer,
+  result and a button to stop it. Locked actions ask for fingerprint or PIN on every tap.
 - A short pop-up message when an action finishes while the app is in the background.
 - Backup: export and import of all data, optionally encrypted with a password.
 - Color profiles; English and German.
@@ -59,6 +61,11 @@ SHA-256 fingerprint of the signing certificate (GitHub releases):
   The app itself sends no notifications.
 - **Biometrics / fingerprint**: for unlocking with fingerprint or PIN
   (added by the AndroidX Biometric library).
+- **Background work** (wake lock, network state, run at startup, foreground service;
+  added by the AndroidX WorkManager library): lets an action started from a widget
+  finish while the app is not open. The foreground service, with a short
+  notification, is only used on Android 10 and 11. An action is never started
+  later or after a restart.
 
 ## Privacy
 

@@ -1,0 +1,6 @@
+Neu: Homescreen-Widgets für einzelne actions.
+- Widget über das Formular der action anlegen, mehrere pro action möglich
+- Ein Tipp führt die action aus, mit Zähler, Ergebnis und rotem X zum Abbrechen
+- Gesperrte actions fragen bei jedem Tipp nach Fingerabdruck oder PIN
+- Sicherungen behalten eine feste Kennung je action, Widgets funktionieren nach einem Import weiter
+- Zähler jetzt im Format 00:05

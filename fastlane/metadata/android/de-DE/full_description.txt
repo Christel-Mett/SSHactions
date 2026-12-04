@@ -10,6 +10,7 @@
 <li>Lang laufende Befehle ohne Zeitgrenze; der Befehl läuft auf dem Host weiter, wenn die Verbindung abreißt</li>
 <li>Laufende action abbrechen</li>
 <li>Optionale Sperre pro action: Ausführen nur nach Entsperren mit Fingerabdruck oder PIN; Hosts und actions bearbeiten erfordert immer Entsperren</li>
+<li>Homescreen-Widgets für einzelne actions: Ein Tipp führt die action aus, mit Zähler und Ergebnis; gesperrte actions fragen jedes Mal nach Fingerabdruck oder PIN</li>
 <li>Kurze Einblendung, wenn eine action fertig ist, während die App im Hintergrund ist</li>
 <li>Sicherung: Export und Import aller Daten, wahlweise mit Passwort verschlüsselt</li>
 <li>Farbprofile; Englisch und Deutsch</li>

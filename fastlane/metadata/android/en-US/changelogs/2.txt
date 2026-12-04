@@ -1,0 +1,6 @@
+New: home screen widgets for single actions.
+- Add a widget from the action's form, several per action are possible
+- A tap runs the action, with timer, result and a red X to stop it
+- Locked actions ask for fingerprint or PIN on every tap
+- Backups keep a fixed ID per action, so widgets keep working after an import
+- Timer format is now 00:05
