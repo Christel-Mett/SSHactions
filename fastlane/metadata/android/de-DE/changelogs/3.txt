@@ -1,0 +1,6 @@
+Korrekturen für Handys ohne Displaysperre und für manche Startbildschirme.
+- Widgets funktionieren jetzt auch mit Startbildschirmen, die die Widget-Nummer nicht melden (z. B. Xiaomi)
+- Ohne Displaysperre lässt sich direkt nach der Installation einmalig eine Sicherung in die leere App importieren
+- Gesperrte actions behalten ihre Sperre und laufen, sobald eine Displaysperre eingerichtet ist
+- Verständlichere Meldungen, wenn die Displaysperre fehlt
+- Hilfe ergänzt

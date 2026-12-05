@@ -211,6 +211,13 @@ Entscheidungen und Regeln des Projekts. Sprache der Doku: Deutsch; Oberfläche d
   Zeitlimit/Häkchen langer Befehl (vorhandene behält ihre uuid, die aus der Datei wird verworfen)), Reihenfolge und Einstellungen der Sicherung, nur in der App
   Vorhandenes dahinter. „Vorhandene löschen und ersetzen“ mit zweiter Rückfrage. Alles in einer Transaktion,
   Einstellungen danach. Passwortfelder werden nach Export/Import geleert.
+  Nur-Import-Modus (Route "backup_import", ebenfalls in slideRoutes; BackupScreen(importOnly = true)): einzige
+  Ausnahme von den Sperren. Gilt nur ohne Displaysperre UND ohne Hosts und actions (Gruppen zählen nicht;
+  BackupImporter.appIsEmpty). Dann öffnet ⋮ → Export/Import ohne Entsperren: oben Hinweis (backup_import_only_hint),
+  kein Export, keine Wahl behalten/ersetzen (immer hinzufügen), Warnung bei unverschlüsselter Sicherung mit Hosts
+  (Passwörter/Schlüssel lassen sich ohne Displaysperre nicht nachtragen). Vor dem Import prüft BackupImporter in
+  der Transaktion erneut (requireEmpty → NotEmptyException, nichts geändert). Danach kein neuer Import-Knopf,
+  die Seite schließt nicht von selbst. Mit Displaysperre immer die normale Seite mit Entsperren.
 - Seite „Hilfe“ (ui/help/HelpScreen, Route "help", Kopf "Hilfe"): gleitet wie die Einstellungen über die actions-Seite.
   Dreizehn aufklappbare Karten, darunter „Widgets“ (Pfeil wie bei Gruppen), immer nur eine offen; beim Aufklappen
   wird die Überschrift ins Bild gescrollt.
@@ -283,6 +290,12 @@ Entscheidungen und Regeln des Projekts. Sprache der Doku: Deutsch; Oberfläche d
 - Gesperrte action im Widget: bei JEDEM Antippen Fingerabdruck oder PIN (UnlockActivity). Abbrechen (rotes X) im
   Widget ohne Entsperren.
 - Die Entsperrabfrage nennt im Untertitel den Zweck (requestUnlock mit reason).
+- Ohne Displaysperre (security/DeviceAuth isDeviceSecure = KeyguardManager.isDeviceSecure): alle Sperren bleiben,
+  Entsperren scheitert mit Toast: allgemein unlock_no_screen_lock, beim Ausführen gesperrter actions (App und Widget)
+  unlock_no_screen_lock_run. Geprüft wird frisch beim Antippen; sobald eine Displaysperre eingerichtet ist, geht alles
+  ohne Änderung in der App. Einzige Ausnahme: Nur-Import-Modus (siehe Export/Import). Karte und Widget zeigen
+  weiter nur „Gesperrt“ (eine eigene Hinweiszeile „Displaysperre fehlt“ wurde bewusst verworfen).
+  Der Keystore-Schlüssel (CryptoManager) ist nicht an die Displaysperre gebunden: Aus-/Einschalten verliert keine Daten.
 - Screenshot-Schutz (FLAG_SECURE) über ui/SecureScreen auf host/new, host/edit und backup (Export/Import),
   denn nur dort sind Zugangsdaten sichtbar.
 - host/edit: bei ON_STOP zurück zur Liste. action/edit: bei ON_STOP Formular schließen, kein FLAG_SECURE.
@@ -297,6 +310,13 @@ Entscheidungen und Regeln des Projekts. Sprache der Doku: Deutsch; Oberfläche d
   Jeder Tipp = neues Widget. Zähler im Formular (getGlanceIds + gespeicherte uuid), neu bei ON_RESUME und nach dem
   Rückruf. Kann der Launcher nicht anpinnen: Hinweis statt Knopf. ActionViewModel.keepFormOpenOnStop: Formular
   bleibt während der Launcher-Abfrage offen, MainActivity setzt bei ON_RESUME zurück.
+- Rückruf ohne Widget-Nummer: Manche Launcher (MIUI/HyperOS, com.miui.home) schicken den Rückruf mit unserer uuid,
+  aber ohne EXTRA_APPWIDGET_ID. Daher trägt jeder Tipp die Widget-Nummern von vorher mit (EXTRA_WIDGETS_BEFORE,
+  eigener requestCode je Tipp). Ohne Nummer: neue Widgets = jetzt minus vorher; nur bei genau einem neuen Widget
+  ohne uuid zuordnen, sonst (keins, mehrere, z. B. verspäteter Rückruf nach einem weiteren Widget) nichts.
+  Zuordnungen per Mutex nacheinander. So bekommt ein Widget nie eine falsche action.
+  Widget ohne uuid (WidgetData.Unassigned): grau „Widget keiner action zugeordnet“ / „Bitte Widget entfernen und
+  neu anlegen.“, Antippen tut nichts. Kurzes Aufblitzen dieses Hinweises beim Anlegen (vor dem Rückruf) akzeptiert.
 - Feste Kennung: actions.uuid (TEXT, eindeutiger Index, DB-Version 9), ändert sich nie (Repository übernimmt beim
   Speichern immer die uuid aus der Datenbank), auch nicht beim Import. Widgets speichern nur die uuid, nie die id.
 - Aussehen (ActionWidget) wie die ActionCard: Rahmen 6dp und Ecken über eingefärbte Form-Drawables (widget_frame,

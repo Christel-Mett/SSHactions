@@ -1,0 +1,6 @@
+Fixes for phones without a screen lock and for some launchers.
+- Widgets now work with launchers that don't report the widget ID (e.g. Xiaomi)
+- Without a screen lock, a backup can be imported once into the empty app right after installing
+- Locked actions keep their lock and run as soon as a screen lock is set up
+- Clearer messages when a screen lock is missing
+- Help updated
