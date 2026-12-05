@@ -48,10 +48,23 @@ data class ImportResult(
  * In beiden Fällen werden die Einstellungen erst nach geglückter Transaktion übernommen.
  *
  * Verglichen wird nur mit dem, was vor dem Import vorhanden war.
+ *
+ * requireEmpty = true (erster Import ohne Displaysperre): Nur erlaubt, solange es keine Hosts und keine
+ * actions gibt (Gruppen zählen nicht). Geprüft in derselben Transaktion; sonst NotEmptyException,
+ * und nichts wird geändert.
  */
 class BackupImporter(private val context: Context) {
 
-    suspend fun import(content: BackupContent, replace: Boolean): ImportResult =
+    /** Die App enthält schon Hosts oder actions; Import ohne Displaysperre nicht erlaubt. */
+    class NotEmptyException : Exception()
+
+    /** true, wenn es keine Hosts und keine actions gibt (Gruppen zählen nicht). */
+    suspend fun appIsEmpty(): Boolean = withContext(Dispatchers.IO) {
+        val db = AppDatabase.getInstance(context)
+        db.hostDao().count() == 0 && db.actionDao().count() == 0
+    }
+
+    suspend fun import(content: BackupContent, replace: Boolean, requireEmpty: Boolean = false): ImportResult =
         withContext(Dispatchers.IO) {
             val db = AppDatabase.getInstance(context)
             val hostDao = db.hostDao()
@@ -59,6 +72,9 @@ class BackupImporter(private val context: Context) {
             val actionDao = db.actionDao()
 
             val result = db.withTransaction {
+                if (requireEmpty && (hostDao.count() > 0 || actionDao.count() > 0)) {
+                    throw NotEmptyException()
+                }
                 var addedHosts = 0
                 var addedGroups = 0
                 var addedActions = 0

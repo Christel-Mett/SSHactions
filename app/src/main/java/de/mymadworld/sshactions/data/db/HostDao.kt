@@ -67,6 +67,10 @@ interface HostDao {
     @Query("SELECT COUNT(*) FROM hosts WHERE authType = 'KEY' AND privateKeyEncrypted IS NULL")
     suspend fun countWithoutKey(): Int
 
+    /** Anzahl aller Hosts; für den ersten Import ohne Displaysperre (App leer?). */
+    @Query("SELECT COUNT(*) FROM hosts")
+    suspend fun count(): Int
+
     /** Löscht alle Hosts (Import „ersetzen“). */
     @Query("DELETE FROM hosts")
     suspend fun deleteAll()

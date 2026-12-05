@@ -47,6 +47,10 @@ interface ActionDao {
     @Query("SELECT groupId FROM action_group_members WHERE actionId = :actionId")
     suspend fun getGroupIds(actionId: Long): List<Long>
 
+    /** Anzahl aller actions; für den ersten Import ohne Displaysperre (App leer?). */
+    @Query("SELECT COUNT(*) FROM actions")
+    suspend fun count(): Int
+
     /** Anzahl der Actions eines Hosts, für die Rückfrage beim Löschen. */
     @Query("SELECT COUNT(*) FROM actions WHERE hostId = :hostId")
     suspend fun countByHost(hostId: Long): Int

@@ -79,9 +79,13 @@ import java.time.format.FormatStyle
 /**
  * Seite „Export/Import“ (Sicherung aller Daten), erreichbar über das Menü ⋮.
  * Nur nach Entsperren (in MainActivity) und vor Screenshots geschützt.
+ *
+ * importOnly = true: erster Import ohne Displaysperre in eine App ohne Hosts und actions
+ * (ohne Entsperren geöffnet, siehe MainActivity). Kein Export, nur „hinzufügen“, Hinweis oben;
+ * vor dem Import wird noch einmal geprüft, ob die App noch leer ist.
  */
 @Composable
-fun BackupScreen(onBack: () -> Unit) {
+fun BackupScreen(onBack: () -> Unit, importOnly: Boolean = false) {
     // Zugangsdaten auf dieser Seite: keine Screenshots, kein Vorschaubild
     SecureScreen()
 
@@ -150,7 +154,7 @@ fun BackupScreen(onBack: () -> Unit) {
         importState = ImportState.Working(R.string.backup_import_running)
         scope.launch {
             importState = try {
-                val result = importer.import(content, replace)
+                val result = importer.import(content, replace, requireEmpty = importOnly)
                 val done = if (replace) {
                     context.getString(R.string.backup_import_done_replace, countsText(context, result.added))
                 } else {
@@ -172,6 +176,8 @@ fun BackupScreen(onBack: () -> Unit) {
                     )
                 }
                 ImportState.Done(done + missing)
+            } catch (e: BackupImporter.NotEmptyException) {
+                ImportState.Failed(R.string.backup_import_only_not_empty)
             } catch (e: Exception) {
                 ImportState.Failed(R.string.backup_import_failed)
             }
@@ -271,7 +277,12 @@ fun BackupScreen(onBack: () -> Unit) {
                 .verticalScroll(scrollState)
                 .padding(top = 12.dp, bottom = 24.dp)
         ) {
-            Section(stringResource(R.string.backup_export_title)) {
+            if (importOnly) {
+                // Erster Import ohne Displaysperre: Folgen vorher erklären, kein Export
+                Section(stringResource(R.string.backup_import_only_title)) {
+                    BodyText(stringResource(R.string.backup_import_only_hint))
+                }
+            } else Section(stringResource(R.string.backup_export_title)) {
                 BodyText(stringResource(R.string.backup_export_intro))
                 Spacer(modifier = Modifier.height(4.dp))
 
@@ -357,7 +368,11 @@ fun BackupScreen(onBack: () -> Unit) {
 
                 when (val state = importState) {
                     ImportState.Idle, is ImportState.Failed, is ImportState.Done -> {
-                        ActionButton(
+                        // Ohne Displaysperre nur ein Import: danach (oder wenn die App inzwischen
+                        // nicht mehr leer ist) kein neuer Knopf, es gelten wieder die normalen Sperren
+                        val importUsed = importOnly && (state is ImportState.Done ||
+                            (state is ImportState.Failed && state.message == R.string.backup_import_only_not_empty))
+                        if (!importUsed) ActionButton(
                             text = stringResource(R.string.backup_import_button),
                             enabled = !busy,
                             onClick = { openFile.launch(BACKUP_MIME_TYPES) }
@@ -435,20 +450,31 @@ fun BackupScreen(onBack: () -> Unit) {
                             )
                         )
 
-                        Spacer(modifier = Modifier.height(8.dp))
-                        BodyText(stringResource(R.string.backup_import_mode_question))
-                        ModeOption(
-                            label = stringResource(R.string.backup_import_mode_add),
-                            selected = !replaceExisting,
-                            onSelect = { replaceExisting = false }
-                        )
-                        if (!replaceExisting) HintText(stringResource(R.string.backup_import_mode_add_hint))
-                        ModeOption(
-                            label = stringResource(R.string.backup_import_mode_replace),
-                            selected = replaceExisting,
-                            onSelect = { replaceExisting = true }
-                        )
-                        if (replaceExisting) HintText(stringResource(R.string.backup_import_mode_replace_hint))
+                        // Ohne Displaysperre lassen sich fehlende Passwörter später nicht nachtragen
+                        if (importOnly && !content.encrypted && content.hosts.isNotEmpty()) {
+                            StatusText(
+                                StatusMessage(stringResource(R.string.backup_import_only_no_passwords), isError = true)
+                            )
+                        }
+
+                        // Ohne Displaysperre gibt es nur „hinzufügen“ (Hosts und actions sind keine da,
+                        // vorhandene Gruppen bleiben)
+                        if (!importOnly) {
+                            Spacer(modifier = Modifier.height(8.dp))
+                            BodyText(stringResource(R.string.backup_import_mode_question))
+                            ModeOption(
+                                label = stringResource(R.string.backup_import_mode_add),
+                                selected = !replaceExisting,
+                                onSelect = { replaceExisting = false }
+                            )
+                            if (!replaceExisting) HintText(stringResource(R.string.backup_import_mode_add_hint))
+                            ModeOption(
+                                label = stringResource(R.string.backup_import_mode_replace),
+                                selected = replaceExisting,
+                                onSelect = { replaceExisting = true }
+                            )
+                            if (replaceExisting) HintText(stringResource(R.string.backup_import_mode_replace_hint))
+                        }
 
                         Spacer(modifier = Modifier.height(8.dp))
                         ActionButton(

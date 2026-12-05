@@ -83,7 +83,7 @@ class UnlockActivity : FragmentActivity() {
             val canUnlock = BiometricManager.from(this@UnlockActivity)
                 .canAuthenticate(BIOMETRIC_WEAK or DEVICE_CREDENTIAL) == BiometricManager.BIOMETRIC_SUCCESS
             if (!canUnlock) {
-                Toast.makeText(applicationContext, R.string.unlock_no_screen_lock, Toast.LENGTH_LONG).show()
+                Toast.makeText(applicationContext, R.string.unlock_no_screen_lock_run, Toast.LENGTH_LONG).show()
                 close()
                 return@launch
             }

@@ -31,6 +31,7 @@ import androidx.compose.runtime.setValue
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -38,7 +39,9 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import de.mymadworld.sshactions.R
+import de.mymadworld.sshactions.data.backup.BackupImporter
 import de.mymadworld.sshactions.data.model.ActionSummary
+import de.mymadworld.sshactions.security.isDeviceSecure
 import de.mymadworld.sshactions.security.requestUnlock
 import de.mymadworld.sshactions.ssh.ActionExecutor
 import de.mymadworld.sshactions.ui.HostKeyDialog
@@ -62,6 +65,7 @@ import de.mymadworld.sshactions.ui.settings.AppSettings
 import de.mymadworld.sshactions.ui.settings.SettingsScreen
 import de.mymadworld.sshactions.ui.theme.SshActionsTheme
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 class MainActivity : FragmentActivity() {
 
@@ -148,9 +152,13 @@ class MainActivity : FragmentActivity() {
                         action.hostId == null ->
                             ActionExecutor.reportFailure(action.id, getString(R.string.status_no_host))
                         action.locked ->
-                            withUnlock(getString(R.string.unlock_reason_run, action.label)) {
-                                ActionExecutor.run(this@MainActivity, action)
-                            }
+                            requestUnlock(
+                                activity = this@MainActivity,
+                                reason = getString(R.string.unlock_reason_run, action.label),
+                                onSuccess = { ActionExecutor.run(this@MainActivity, action) },
+                                onFailure = { message -> showToast(message) },
+                                noScreenLockMessage = R.string.unlock_no_screen_lock_run
+                            )
                         else ->
                             ActionExecutor.run(this@MainActivity, action)
                     }
@@ -200,10 +208,22 @@ class MainActivity : FragmentActivity() {
                             }
                         },
                         onOpenBackup = {
-                            // Gesperrt wie das Bearbeiten von Hosts
-                            withUnlock(getString(R.string.backup_unlock_reason)) {
-                                navController.navigate("backup") {
-                                    launchSingleTop = true
+                            lifecycleScope.launch {
+                                // Einzige Ausnahme: keine Displaysperre und keine Hosts/actions →
+                                // erster Import ohne Entsperren (nur Import, kein Export)
+                                if (!isDeviceSecure(this@MainActivity) &&
+                                    BackupImporter(applicationContext).appIsEmpty()
+                                ) {
+                                    navController.navigate("backup_import") {
+                                        launchSingleTop = true
+                                    }
+                                } else {
+                                    // Gesperrt wie das Bearbeiten von Hosts
+                                    withUnlock(getString(R.string.backup_unlock_reason)) {
+                                        navController.navigate("backup") {
+                                            launchSingleTop = true
+                                        }
+                                    }
                                 }
                             }
                         },
@@ -221,7 +241,7 @@ class MainActivity : FragmentActivity() {
                 }
 
                 // Seiten, die von rechts hereingleiten (SwipeBackPage) statt überzublenden
-                val slideRoutes = setOf("settings", "backup", "help", "about", "licenses")
+                val slideRoutes = setOf("settings", "backup", "backup_import", "help", "about", "licenses")
 
                 // Scrollposition der Über-Seite beim Öffnen der Lizenzen,
                 // damit die Kopie darunter an derselben Stelle steht
@@ -367,22 +387,25 @@ class MainActivity : FragmentActivity() {
                         }
                     }
 
-                    composable(
-                        route = "backup",
-                        // Hinein- und Hinausgleiten übernimmt SwipeBackPage selbst
-                        enterTransition = { EnterTransition.None },
-                        popExitTransition = { ExitTransition.None }
-                    ) { entry ->
-                        // Darunter liegende actions-Seite: gleiche Position, aber eigener Zustand
-                        val backgroundListState = rememberLazyListState(
-                            listState.firstVisibleItemIndex,
-                            listState.firstVisibleItemScrollOffset
-                        )
-                        SwipeBackPage(
-                            onBack = { navController.popBackStack(entry.destination.id, inclusive = true) },
-                            background = { actionsPage({ }, backgroundListState) }
-                        ) { animateBack ->
-                            BackupScreen(onBack = animateBack)
+                    // "backup_import": erster Import ohne Displaysperre (nur Import, ohne Entsperren geöffnet)
+                    for (route in listOf("backup", "backup_import")) {
+                        composable(
+                            route = route,
+                            // Hinein- und Hinausgleiten übernimmt SwipeBackPage selbst
+                            enterTransition = { EnterTransition.None },
+                            popExitTransition = { ExitTransition.None }
+                        ) { entry ->
+                            // Darunter liegende actions-Seite: gleiche Position, aber eigener Zustand
+                            val backgroundListState = rememberLazyListState(
+                                listState.firstVisibleItemIndex,
+                                listState.firstVisibleItemScrollOffset
+                            )
+                            SwipeBackPage(
+                                onBack = { navController.popBackStack(entry.destination.id, inclusive = true) },
+                                background = { actionsPage({ }, backgroundListState) }
+                            ) { animateBack ->
+                                BackupScreen(onBack = animateBack, importOnly = route == "backup_import")
+                            }
                         }
                     }
 
