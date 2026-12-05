@@ -52,8 +52,11 @@ private sealed interface WidgetData {
     /** Noch nicht aus der Datenbank gelesen. */
     data object Loading : WidgetData
 
-    /** action gibt es nicht (mehr), oder das Widget kennt seine action nicht. */
+    /** action gibt es nicht (mehr). */
     data object Missing : WidgetData
+
+    /** Das Widget kennt seine action nicht (Launcher hat sie nicht eindeutig gemeldet). */
+    data object Unassigned : WidgetData
 
     data class Found(
         val id: Long,
@@ -89,7 +92,7 @@ class ActionWidget : GlanceAppWidget() {
             // Room meldet jede Änderung der action, solange das Widget gezeichnet wird
             val data by remember(uuid) {
                 if (uuid == null) {
-                    flowOf<WidgetData>(WidgetData.Missing)
+                    flowOf<WidgetData>(WidgetData.Unassigned)
                 } else {
                     dao.observeByUuid(uuid).map { entity ->
                         if (entity == null) {
@@ -130,7 +133,8 @@ private fun WidgetContent(
     colors: AppColors,
     texts: Context
 ) {
-    val missing = data is WidgetData.Missing
+    // Gelöscht oder nicht zugeordnet: ausgegraut, Antippen tut nichts
+    val missing = data is WidgetData.Missing || data is WidgetData.Unassigned
 
     // Name und Hinweiszeile mit Farbe, wie auf der ActionCard
     val name: String
@@ -143,6 +147,10 @@ private fun WidgetContent(
         WidgetData.Missing -> {
             name = texts.getString(R.string.widget_action_deleted)
             note = "" to colors.disabled
+        }
+        WidgetData.Unassigned -> {
+            name = texts.getString(R.string.widget_unassigned)
+            note = texts.getString(R.string.widget_unassigned_hint) to colors.textMuted
         }
         is WidgetData.Found -> {
             name = data.label
